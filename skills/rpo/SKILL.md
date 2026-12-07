@@ -32,7 +32,6 @@ description: 當使用者不知道該用哪個 rpo-skills 技能、請求推薦�
 | 只要撰寫或檢視 Given–When–Then 驗收情境 | `rpo-acceptance-criteria` |
 | 依產品價值與目標排序多項需求或 backlog | `rpo-priority` |
 | 將對話中已有的價值主張、產品目標及市場客群同步到 `RPO-CONTEXT.md` | `rpo-stp` |
-| 將目前對話整理給另一個 agent 接續 | `rpo-handoff`（需使用者明確呼叫） |
 
 ## 容易混淆的情況
 
@@ -40,7 +39,7 @@ description: 當使用者不知道該用哪個 rpo-skills 技能、請求推薦�
 - **故事／拆解／驗收標準**：要寫單項 PBI 用 `rpo-pbi-template`；要把大項目分成多個可交付項目用 `rpo-split`；已有故事，只需補或檢查驗收情境用 `rpo-acceptance-criteria`。
 - **產品目標／排序**：要定義成果與衡量方式用 `rpo-product-goals`；已有多個待辦項目要排先後用 `rpo-priority`。
 
-一個請求若涵蓋多個階段，先處理完成當前目標所需的起點；只有後續步驟也在使用者原本的要求內，才繼續接力。所選技能的提問、確認、寫入及授權規則仍須遵守，`rpo` 不替它們跳過。`rpo-handoff` 設為明確呼叫，不能由 `rpo` 自動啟動；可告知使用者使用 `$rpo-handoff`。
+一個請求若涵蓋多個階段，先處理完成當前目標所需的起點；只有後續步驟也在使用者原本的要求內，才繼續接力。所選技能的提問、確認、寫入及授權規則仍須遵守，`rpo` 不替它們跳過。
 
 ## 設計參考
 

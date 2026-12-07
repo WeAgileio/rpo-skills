@@ -14,14 +14,13 @@
 
 ## 已收錄技能
 
-目前收錄 **14 個技能**，後續可持續擴充。
+目前收錄 **13 個技能**，後續可持續擴充。
 
 | 技能 | 識別名稱 | 適用情境 | 主要產出 |
 |---|---|---|---|
 | [RPO（技能導航）](skills/rpo/SKILL.md) | `rpo` | 不知道該用哪個技能，或一個產品任務可能對應多個技能 | 選出合適技能與理由；需要時接續執行 |
 | [RPO-探索問題](skills/rpo-explore-problems/README.md) | `rpo-explore-problems` | 想法還很模糊、不確定問題出在哪，或需要先釐清真正要解決什麼 | 問題定義、事實與假設、待確認事項、下一步驗證方向 |
 | [RPO-Problem Discovery](skills/rpo-problem-discovery/SKILL.md) | `rpo-problem-discovery` | 整理初始產品定位或精實畫布中的問題與現有替代方案 | 可貼入畫布的問題與現有替代方案、關鍵假設及待驗證事項 |
-| [RPO-Handoff（對話交接）](skills/rpo-handoff/SKILL.md) | `rpo-handoff` | 準備換到新對話或交給另一個 agent，需要保留接續工作的脈絡 | 對話交接文件、既有產出的引用、下一階段重點與建議使用的技能 |
 | [RPO-Market Segments（市場分群）](skills/rpo-market-segments/SKILL.md) | `rpo-market-segments` | 探索潛在市場、辨識目標客群，或評估產品適合服務哪些人 | 3–5 個客群的人口／企業特徵、JTBD、痛點、產品適配與競爭分析 |
 | [RPO-MVP（最小可行產品）](skills/rpo-mvp/SKILL.md) | `rpo-mvp` | 準備推出第一個產品，或需要縮小產品範圍 | 單一核心功能、最簡實作方式、短期交付範圍、初始定價與回饋蒐集方式 |
 | [RPO-價值主張](skills/rpo-value-proposition/SKILL.md) | `rpo-value-proposition` | 釐清產品定位、目標顧客需求與替代方案的差異 | 七行價值主張及必要的假設與待驗證事項 |
@@ -120,14 +119,6 @@ RPO-Problem Discovery 適合將模糊的產品構想整理成定位或精實畫�
 $rpo-problem-discovery 我想為小型團隊設計產品需求管理工具。請依目前資訊整理精實畫布的問題與現有替代方案，標示待驗證假設。
 ```
 
-Handoff 需要明確呼叫，並可附上下一個對話的工作重點：
-
-```text
-$rpo-handoff 下一個對話要接續整理產品需求與驗收條件，請產出交接文件。
-```
-
-交接文件會儲存到作業系統的暫存目錄，引用既有文件、議題或提交，避免重複抄寫內容，並遮蔽敏感資訊。
-
 Market Segments 可用來探索產品的潛在客群。提供產品描述，並附上已有的訪談、研究或客戶資料：
 
 ```text
@@ -170,7 +161,6 @@ rpo-skills/
 └── skills/
     ├── rpo-acceptance-criteria/SKILL.md
     ├── rpo-explore-problems/           # 含 README 與 agents
-    ├── rpo-handoff/                    # 含 agents
     ├── rpo-problem-discovery/SKILL.md
     ├── rpo-market-segments/            # 含 LICENSE
     ├── rpo-mvp/SKILL.md
@@ -198,8 +188,6 @@ rpo-skills/
 ## 來源與致謝
 
 「探索問題」改編自 [grill-boss 繁體中文原始版本](https://github.com/WeAgileio/rpo-skill/tree/b65446a97d55e95e2ad2dcd91bcb40d235ee43c3)，原始方法來自 [onlyLT/grill-boss](https://github.com/onlyLT/grill-boss)。此版本將情境延伸為通用問題探索，保留分輪提問、事實查證與假設清單等做法。
-
-「Handoff」收錄自本專案的既有技能，保留原始內容與明確呼叫設定。
 
 「Market Segments」來自 Paweł Huryn 的 [PM Skills Marketplace](https://github.com/phuryn/pm-skills/tree/main/pm-market-research/skills/market-segments)，收錄本專案已安裝的 `pm-market-research` 2.1.0 版本，保留原始英文內容與參考連結。該技能採用 MIT 授權，授權與著作權聲明見 [skills/rpo-market-segments/LICENSE](skills/rpo-market-segments/LICENSE)。
 
