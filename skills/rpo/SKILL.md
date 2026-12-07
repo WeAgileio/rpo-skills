@@ -20,29 +20,27 @@ description: 當使用者不知道該用哪個 rpo-skills 技能、請求推薦�
 
 | 目前要做的事 | 選用技能 |
 |---|---|
-| 還說不清真正的問題，想先釐清現象、原因假設與下一步 | `explore-problems` |
-| 為產品定位或精實畫布整理「問題」與「現有替代方案」 | `initial-problem-discovery` |
-| 辨識並比較潛在客群 | `market-segments` |
-| 撰寫產品對目標顧客的價值主張 | `value-proposition` |
-| 制定或檢視可衡量的產品目標 | `product-goals` |
-| 驗證新產品需求，設計低成本實驗與成功門檻 | `brainstorm-experiments-new` |
-| 將第一版產品縮小到最簡交付方式、定價與回饋機制 | `mvp` |
-| 釐清一項模糊需求，評估是否值得做及可行方向 | `requirement-refinement` |
-| 把需求寫成 User Story、Job Story 或 System Story 與驗收標準 | `pbi-template` |
-| 將功能或 Epic 拆成可逐步交付的 backlog 項目 | `split` |
-| 只要撰寫或檢視 Given–When–Then 驗收情境 | `ac` |
-| 依產品價值與目標排序多項需求或 backlog | `priority` |
-| 將對話中已有的價值主張、產品目標及市場客群同步到 `RPO-CONTEXT.md` | `stp` |
-| 將目前對話整理給另一個 agent 接續 | `handoff`（需使用者明確呼叫） |
+| 還說不清真正的問題，想先釐清現象、原因假設與下一步 | `rpo-explore-problems` |
+| 為產品定位或精實畫布整理「問題」與「現有替代方案」 | `rpo-problem-discovery` |
+| 辨識並比較潛在客群 | `rpo-market-segments` |
+| 撰寫產品對目標顧客的價值主張 | `rpo-value-proposition` |
+| 制定或檢視可衡量的產品目標 | `rpo-product-goals` |
+| 將第一版產品縮小到最簡交付方式、定價與回饋機制 | `rpo-mvp` |
+| 釐清一項模糊需求，評估是否值得做及可行方向 | `rpo-requirement-refinement` |
+| 把需求寫成 User Story、Job Story 或 System Story 與驗收標準 | `rpo-pbi-template` |
+| 將功能或 Epic 拆成可逐步交付的 backlog 項目 | `rpo-split` |
+| 只要撰寫或檢視 Given–When–Then 驗收情境 | `rpo-acceptance-criteria` |
+| 依產品價值與目標排序多項需求或 backlog | `rpo-priority` |
+| 將對話中已有的價值主張、產品目標及市場客群同步到 `RPO-CONTEXT.md` | `rpo-stp` |
+| 將目前對話整理給另一個 agent 接續 | `rpo-handoff`（需使用者明確呼叫） |
 
 ## 容易混淆的情況
 
-- **探索問題／初始產品問題探索／需求釐清**：一般模糊想法用 `explore-problems`；目標是產品定位或精實畫布欄位用 `initial-problem-discovery`；已有具體需求要評估範圍與方向用 `requirement-refinement`。
-- **實驗／MVP**：尚未知道市場是否有需求、要設計驗證方式用 `brainstorm-experiments-new`；已準備交付第一版、要縮小建置範圍用 `mvp`。
-- **故事／拆解／驗收標準**：要寫單項 PBI 用 `pbi-template`；要把大項目分成多個可交付項目用 `split`；已有故事，只需補或檢查驗收情境用 `ac`。
-- **產品目標／排序**：要定義成果與衡量方式用 `product-goals`；已有多個待辦項目要排先後用 `priority`。
+- **探索問題／初始產品問題探索／需求釐清**：一般模糊想法用 `rpo-explore-problems`；目標是產品定位或精實畫布欄位用 `rpo-problem-discovery`；已有具體需求要評估範圍與方向用 `rpo-requirement-refinement`。
+- **故事／拆解／驗收標準**：要寫單項 PBI 用 `rpo-pbi-template`；要把大項目分成多個可交付項目用 `rpo-split`；已有故事，只需補或檢查驗收情境用 `rpo-acceptance-criteria`。
+- **產品目標／排序**：要定義成果與衡量方式用 `rpo-product-goals`；已有多個待辦項目要排先後用 `rpo-priority`。
 
-一個請求若涵蓋多個階段，先處理完成當前目標所需的起點；只有後續步驟也在使用者原本的要求內，才繼續接力。所選技能的提問、確認、寫入及授權規則仍須遵守，`rpo` 不替它們跳過。`handoff` 設為明確呼叫，不能由 `rpo` 自動啟動；可告知使用者使用 `$handoff`。
+一個請求若涵蓋多個階段，先處理完成當前目標所需的起點；只有後續步驟也在使用者原本的要求內，才繼續接力。所選技能的提問、確認、寫入及授權規則仍須遵守，`rpo` 不替它們跳過。`rpo-handoff` 設為明確呼叫，不能由 `rpo` 自動啟動；可告知使用者使用 `$rpo-handoff`。
 
 ## 設計參考
 

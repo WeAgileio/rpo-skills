@@ -1,0 +1,176 @@
+<!doctype html><html lang="zh-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI Skill 入門練習指南</title><meta name="description" content="按照課堂順序，先安裝 Skill，再定義問題，完成問題探索、價值主張與 MVP 練習。"><style>
+:root{--ink:#183132;--muted:#536968;--accent:#11695d;--line:#dce5df;--paper:#fffefa;--wash:#f1f5ef;--gold:#d4a65b}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:28px}body{margin:0;color:var(--ink);background:var(--wash);font:16px/1.85 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Microsoft JhengHei",sans-serif}a{color:var(--accent);text-underline-offset:4px;overflow-wrap:anywhere}button,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:6px;padding:7px 14px;background:#fff;color:var(--ink);line-height:1.5}button:hover{border-color:var(--accent);background:#f2f7f3}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:3px}.shell{max-width:1400px;margin:auto;display:grid;grid-template-columns:260px minmax(0,1fr)}.sidebar{position:sticky;top:0;height:100vh;overflow:auto;padding:32px 22px;border-right:1px solid var(--line)}.brand{font-weight:800;font-size:21px;letter-spacing:.02em}.small{font-size:13px;color:var(--muted)}.sidebar nav{margin:22px 0}.sidebar nav a{display:flex;gap:10px;padding:10px 8px;text-decoration:none;font-size:14px;border-left:3px solid transparent;line-height:1.55}.sidebar nav a:hover,.sidebar nav a.active{background:#e4eee6;border-left-color:var(--accent);color:#064f44}.sidebar nav span{flex:0 0 20px;white-space:nowrap;font:12px/1.9 ui-monospace,monospace;color:var(--accent)}progress{width:100%;height:9px;accent-color:var(--accent)}main{min-width:0;padding:40px 55px 60px}.hero{padding:24px 0 36px;border-bottom:2px solid var(--ink)}.eyebrow{font-size:12px;letter-spacing:.14em;color:var(--accent);font-weight:800}.hero h1{font-size:clamp(32px,3.8vw,52px);letter-spacing:-.03em;line-height:1.2;margin:18px 0 20px}.lead{max-width:680px;font-size:18px;color:var(--muted)}.hero-meta{display:flex;gap:22px;flex-wrap:wrap;font-size:14px;margin:25px 0}.toolbar{display:flex;gap:10px;flex-wrap:wrap}.primary{background:var(--accent);color:white;border-color:var(--accent)}.primary:hover{background:#09574c;color:white}.intro{margin:28px 0;background:#e8eee5;border-left:4px solid var(--gold);padding:20px 25px}.intro p{margin:5px 0}.lesson{background:var(--paper);padding:36px;margin:32px 0;border:1px solid var(--line);border-radius:9px;scroll-margin-top:20px}.lesson-head{display:flex;gap:20px;align-items:flex-start;border-bottom:1px solid var(--line);padding-bottom:22px}.num{font:600 37px/1.3 ui-monospace,monospace;color:var(--accent)}.meta{margin:0 0 6px;color:var(--muted);font-size:12px;letter-spacing:.03em}h2{font-size:26px;line-height:1.45;margin:0;letter-spacing:-.025em}h3{font-size:18px;margin:27px 0 10px}p{margin:14px 0}ul{padding-left:24px}.goal{color:var(--accent);background:#edf4ee;padding:14px 18px;border-radius:4px}.goal b{white-space:nowrap}.steps{padding:0;list-style:none;counter-reset:step}.steps li{position:relative;counter-increment:step;padding:8px 0 13px 40px}.steps li:before{content:counter(step);position:absolute;left:0;top:10px;border:1px solid #b6cbc1;color:var(--accent);width:26px;height:26px;border-radius:50%;font-size:13px;text-align:center;line-height:25px}code{background:#eaf0e9;font: .88em/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;padding:2px 5px;border-radius:3px;overflow-wrap:anywhere}.prompt{margin:20px 0;border:1px solid #cbdad2;border-radius:7px;overflow:hidden}.prompt-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;background:#e9f0e9;font-size:14px}.copy{font-size:12px;white-space:nowrap;padding:5px 10px}pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;margin:0;padding:20px;font:14px/1.9 ui-monospace,SFMono-Regular,Consolas,"PingFang TC","Microsoft JhengHei",monospace;background:#f7f9f4;color:#243c36}.tree{border:1px solid var(--line);border-radius:5px}.hint{border-left:3px solid var(--gold);padding:14px 18px;margin:22px 0;background:#faf4e6;font-size:14px;color:#594a2a}.example{border-left:3px solid #9cb6aa;padding:2px 20px;margin:24px 0}.example h3{margin-top:10px}.checks{border-top:1px solid var(--line);margin-top:28px;padding-top:2px}.checks label{display:flex;gap:10px;padding:5px 0;cursor:pointer}input[type=checkbox]{width:18px;height:18px;flex-shrink:0;margin:7px 0 0;accent-color:var(--accent)}.note-label{display:block;font-weight:700;margin-top:25px}textarea{width:100%;min-height:150px;display:block;margin-top:9px;padding:14px;border:1px solid #bdcec3;border-radius:5px;resize:vertical;font-size:15px;line-height:1.8;background:white;color:var(--ink);font-family:inherit}.tool-box{background:#edf4ee;padding:18px;border-radius:5px}.tool-box label{font-weight:700;margin-right:12px}select{border:1px solid #9bb9a9;padding:7px;border-radius:5px;background:white;color:var(--ink)}.tool-box p{font-size:14px;margin-bottom:0}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;vertical-align:top;border-bottom:1px solid var(--line);padding:14px 12px}th{background:#edf3eb}td{min-width:120px}.table-wrap{overflow-x:auto;margin:22px 0}.caption{font-size:13px;color:var(--muted)}details{border:1px solid var(--line);padding:16px 20px;border-radius:5px;margin:24px 0}summary{cursor:pointer;font-weight:700}.finish{background:var(--ink);color:#fffefa;padding:30px 35px;border-radius:8px}.finish h2{font-size:25px}.finish li{padding:4px 0}.support{margin-top:38px}.support h2{margin:30px 0 15px;font-size:24px}.source{font-size:13px;color:var(--muted)}footer{font-size:12px;color:var(--muted);border-top:1px solid var(--line);margin-top:35px;padding-top:20px}#notice{font-size:12px;color:var(--muted);margin-top:15px}#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);padding:10px 22px;background:var(--ink);color:#fff;border-radius:7px;z-index:10;max-width:90vw;text-align:center}#toast:empty{display:none}.mobile-nav{display:none}
+@media(max-width:1000px){.shell{grid-template-columns:220px minmax(0,1fr)}main{padding:28px}.sidebar{padding:25px 14px}.lesson{padding:26px}}
+@media(max-width:740px){.shell{display:block}.sidebar{position:relative;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:18px 20px}.sidebar nav{display:none}.sidebar .small,.sidebar progress,.sidebar #progress-text{display:none}.mobile-nav{display:block;margin-top:10px}.mobile-nav select{width:100%;font-size:14px}main{padding:20px 14px 40px}.hero{padding:14px 6px 25px}.hero h1{font-size:36px}.hero-meta{gap:8px 18px}.lead{font-size:16px}.lesson{padding:23px 18px;margin:22px 0}.lesson-head{gap:12px}.num{font-size:29px}h2{font-size:23px}.meta{font-size:11px}.goal{padding:12px;font-size:15px}.prompt-head{align-items:flex-start;flex-direction:column;gap:8px}pre{font-size:13px;padding:15px}.intro{padding:16px}.finish{padding:25px 20px}}
+@media print{@page{size:A4;margin:16mm}body{background:white;color:#111;font-size:11pt;line-height:1.6}.shell{display:block}.sidebar,.toolbar,.copy,.tool-box,#notice,#toast,.mobile-nav{display:none!important}main{padding:0}.hero{padding:0 0 18px}.hero h1{font-size:30pt}.lesson{border:0;border-radius:0;padding:0;margin:28px 0;break-before:page}.lesson-head{break-after:avoid}.lesson h3,summary{break-after:avoid}.prompt,.checks,.hint,.example{break-inside:avoid}pre{font-size:9.5pt}.goal,.finish{background:#f1f4ef;color:#111}.note-label textarea{display:none}.print-note{white-space:pre-wrap;border:1px solid #aaa;min-height:55px;padding:10px;font-weight:400}.table-wrap{overflow:visible}td{min-width:0}a{color:#111}details{display:block}.hero-meta{margin:12px 0}.support{break-before:page}.finish{break-before:page}.caption{font-size:10pt}footer{font-size:9pt}}
+@media screen{.print-note{display:none}}
+</style></head><body><div class="shell"><aside class="sidebar"><div class="brand">AI Skill 練習手冊</div><p class="small">入門課堂 · 按順序跟做</p><nav aria-label="課程目錄"><a href="#install"><span>01</span>安裝並驗證 Skill</a><a href="#problem"><span>02</span>定義你想解決的問題</a><a href="#collaborate"><span>03</span>掌握與 AI 協作的方法</a><a href="#discovery-demo"><span>04</span>問題探索：跟做授信案例</a><a href="#discovery-practice"><span>05</span>問題探索：練習你們的產品</a><a href="#vision"><span>06</span>建立七行願景初稿</a><a href="#value-demo"><span>07</span>價值主張：跟做優化案例</a><a href="#value-practice"><span>08</span>價值主張：優化你們的電梯演講</a><a href="#mvp-plan"><span>09</span>MVP：先設計最小試點</a><a href="#mvp-practice"><span>10</span>MVP：用 Skill 確定第一版範圍</a><a href="#help"><span>?</span>排查與來源</a></nav><p class="small" id="progress-text" aria-live="polite"></p><progress aria-label="課堂完成檢查進度" value="0"></progress><div class="mobile-nav"><label for="jump" class="small">跳轉章節</label><select id="jump"><option value="install">01　安裝並驗證 Skill</option><option value="problem">02　定義你想解決的問題</option><option value="collaborate">03　掌握與 AI 協作的方法</option><option value="discovery-demo">04　問題探索：跟做授信案例</option><option value="discovery-practice">05　問題探索：練習你們的產品</option><option value="vision">06　建立七行願景初稿</option><option value="value-demo">07　價值主張：跟做優化案例</option><option value="value-practice">08　價值主張：優化你們的電梯演講</option><option value="mvp-plan">09　MVP：先設計最小試點</option><option value="mvp-practice">10　MVP：用 Skill 確定第一版範圍</option></select></div></aside><main><header class="hero"><div class="eyebrow">RPO SKILLS / 課堂操作指南</div><h1>先安裝，再動手。<br>一步步完成產品練習。</h1><p class="lead">從問題定義到價值主張，再到最小可行產品。每一節都告訴你：準備什麼、怎麼操作、交付什麼，以及如何檢查。</p><div class="hero-meta"><span>3 個 Skill</span><span>10 個學習步驟</span><span>建議 100–120 分鐘</span></div><div class="toolbar"><a class="primary" href="#install" style="padding:7px 15px;border-radius:6px;text-decoration:none">從安裝開始</a><button class="export" type="button">匯出課堂記錄</button><button id="print" type="button">列印 / 儲存 PDF</button></div><p id="notice" role="status"></p></header><div class="intro"><strong>這份指南怎麼用</strong><p>按左側編號依次完成。先安裝並驗證技能，再開始定義問題；示範後練習你們自己的產品。所有提示詞都貼到 AI 對話框中，不是終端。</p><p>複製前，把 <code>[方括號中的說明]</code> 替換成你們的內容。每節完成後勾選檢查項，儲存成果供下一節使用。</p></div><noscript><p class="hint">目前瀏覽器未啓用 JavaScript，複製、記錄與工具切換無法運行。請啓用 JavaScript 後使用本指南的交互功能。</p></noscript><section id="install" class="lesson"><header class="lesson-head"><div class="num">01</div><div><p class="meta">準備操作 · 原 PPT 第 3 頁 · 建議 15 分鐘</p><h2>安裝並驗證 Skill</h2></div></header><p class="goal"><b>本節目標</b>　讓你使用的本機 AI 工具能夠找到並呼叫本課的 3 個 Skill。</p><p>Skill 是一套可重復使用的 AI 工作說明。<code>SKILL.md</code> 是它的主要說明檔。本課使用 <code>rpo-problem-discovery</code>、<code>rpo-value-proposition</code>、<code>rpo-mvp</code>，只需安裝這 3 個技能。</p><h3>開始前準備</h3><ul><li>已安裝、登入並能夠對話的 Codex 或 Claude Code，且具備本機文件操作能力。</li><li>可連接 GitHub 的網路，以及一個專門儲存課堂資料的工作資料夾，例如 <code>AI練習</code>。</li><li>本節處理的是 Skill 安裝。若 AI 工具本身尚未就緒，請先請講師協助，或參照 <a href="https://developers.openai.com/codex/quickstart">Codex 入門文件</a>、<a href="https://code.claude.com/docs/en/quickstart">Claude Code 入門文件</a>完成準備。</li></ul><ol class="steps"><li>在電腦上新建 <code>AI練習</code> 資料夾。在本機 AI 工具中打開或選擇這個資料夾，作為本次工作的專案。</li><li>在下方選擇你正在使用的工具。本指南的技能提示詞和安裝路徑會隨之調整。</li><li>複製下方安裝提示詞，貼到 <strong>AI 工具的對話輸入框</strong>。若使用指定資料夾方式，先把方括號內容改成實際路徑。</li><li>等待工具檢查儲存庫說明並安裝。出現目錄寫入或網路權限請求時，核對目標是你自己的課堂資料夾後再按工具提示處理。</li><li>檢查返回的實際安裝路徑，以及 3 個 <code>SKILL.md</code> 是否可讀取。再進行下方驗證，確認工具確實識別技能。</li></ol><div class="tool-box"><label for="tool">我使用的工具</label><select id="tool"><option value="codex">Codex</option><option value="claude">Claude Code</option></select><p id="tool-help">Codex：專案技能放在 .agents/skills/，本指南使用 $技能名稱 呼叫。</p></div><div class="prompt"><div class="prompt-head"><strong>方式 A · 安裝到目前工作資料夾（推薦）</strong><button class="copy" type="button">複製提示詞</button></div><pre>我正在使用 {{TOOL}}。請先確認並告訴我目前工作資料夾的絕對路徑。
+請檢查這個 GitHub 專案的 README 與安裝說明：
+https://github.com/WeAgileio/rpo-skills/
+若已下載本版教材，請優先使用同一份儲存庫的 skills/ 作為安裝來源。
+請把以下 3 個技能安裝到目前專案的 {{DIR}}：
+- rpo-problem-discovery
+- rpo-value-proposition
+- rpo-mvp
+從儲存庫 skills/ 下複製每個技能的完整目錄，保留 SKILL.md 和附帶資源。
+請不要覆蓋已有的同名技能；如有衝突，先說明。
+安裝後逐項檢查 SKILL.md 可讀取且名稱正確，報告實際絕對路徑、發現的附帶資源，以及目前工具的呼叫方式。
+若網路、權限或工具不支援安裝，請如實說明具體失敗步驟。</pre></div><div class="prompt"><div class="prompt-head"><strong>方式 B · 安裝到指定資料夾（與方式 A 二選一）</strong><button class="copy" type="button">複製提示詞</button></div><pre>我正在使用 {{TOOL}}。
+課堂工作資料夾：[替換成你的實際絕對路徑]
+請檢查 https://github.com/WeAgileio/rpo-skills/ 的 README 與安裝說明。
+若已下載本版教材，請優先使用同一份儲存庫的 skills/ 作為安裝來源。
+將 skills/ 下的 rpo-problem-discovery、rpo-value-proposition、rpo-mvp 三個完整目錄安裝到上述資料夾的 {{DIR}} 下，保留 SKILL.md 和附帶資源。
+先核對實際目標路徑；不要覆蓋已有的同名技能，如有衝突先說明。
+完成後驗證三個 SKILL.md 可讀取、技能名稱正確，並告訴我實際安裝路徑與使用方式。</pre></div><h3>安裝後，你應該看到什麼？</h3><pre class="tree" id="tree"></pre><p>三個技能目錄應直接位於技能目錄下，避免多套一層 <code>rpo-skills/skills/</code>。下載了儲存庫，或把檔案放在一般資料夾中，都還需要確認工具是否能識別。</p><div class="prompt"><div class="prompt-head"><strong>安裝驗證 · 在同一專案中傳送</strong><button class="copy" type="button">複製提示詞</button></div><pre>請檢查本專案是否已安裝並可識別以下技能：rpo-problem-discovery、rpo-value-proposition、rpo-mvp。
+請分別列出 SKILL.md 的實際路徑、其中的 name，以及技能用途。
+請區分“文件存在且可讀取”和“目前會話已識別為可呼叫技能”。若無法確認後者，請明確告訴我如何進一步檢查，不要只回復安裝成功。</pre></div><aside class="hint">識別不到時：先確認目前專案與安裝目標相同，再重新打開該專案或開啓新對話，檢查技能選擇列表。Codex 可使用 <code>$技能名稱</code>；Claude Code 可使用 <code>/技能名稱</code>。也可寫“請使用 rpo-problem-discovery 技能”，並讓工具說明實際讀取的 Skill。具體以已安裝版本支持的入口為準。</aside><div class="checks"><h3>完成檢查</h3><label><input type="checkbox" class="task-check"> <span>我知道課堂工作資料夾的實際路徑。</span></label><label><input type="checkbox" class="task-check"> <span>3 個技能都有可讀取的 SKILL.md。</span></label><label><input type="checkbox" class="task-check"> <span>工具已識別這 3 個技能，或已通過明確呼叫確認能載入。</span></label></div><label class="note-label">記錄安裝結果<textarea placeholder="使用工具：
+工作資料夾：
+技能安裝位置：
+識別或呼叫結果：" rows="5"></textarea></label></section><section id="problem" class="lesson"><header class="lesson-head"><div class="num">02</div><div><p class="meta">團隊練習 · 原 PPT 第 1 頁 · 討論 8 分鐘</p><h2>定義你想解決的問題</h2></div></header><p class="goal"><b>本節目標</b>　先由團隊提出初步觀察，並列出現有替代做法。</p><p>準備一項團隊熟悉的產品或服務。還沒有題目時，可統一使用“企業授信協作”課堂案例。案例僅用於練習，不代表已驗證的客戶需求。</p><ol class="steps"><li>用 1 分鐘選定產品或服務，以及主要使用者。例如：負責跟進授信申請的業務人員。</li><li>用 3 分鐘討論：在什麼工作情境下，遇到什麼困難，造成什麼影響？盡量用一兩句話表達。</li><li>用 2 分鐘列出現有替代方案，包括已經在用的系統、表格、郵件、電話及人工流程。</li><li>用 2 分鐘檢查並準備分享：哪些來自團隊實際觀察，哪些只是推測？把不確定處標為“待驗證”。</li></ol><div class="example"><h3>示例 · 可作為團隊討論起點</h3><p><b>問題：</b>授信申請處理中，業務人員難以掌握目前進度和待補材料，需要反復查詢與跨部門追問，交接耗時。</p><p><b>現有替代方案：</b>使用現有授信系統查記錄，用 Excel 匯總，再通過郵件和電話追蹤。</p><p><b>待驗證：</b>哪些人員最常追問？發生在哪個環節？實際增加多少時間？</p></div><aside class="hint">“缺少一個看板”已經預設瞭解法。先寫清楚“誰在什麼情境中遇到什麼困難”，再討論要做什麼功能。</aside><div class="checks"><h3>完成檢查</h3><label><input type="checkbox" class="task-check"> <span>有一段簡短、可理解的問題陳述。</span></label><label><input type="checkbox" class="task-check"> <span>列出團隊目前能想到的現有工具與人工替代做法。</span></label><label><input type="checkbox" class="task-check"> <span>團隊能說明哪些內容已知、哪些待驗證，並準備分享。</span></label></div><label class="note-label">產出 01 · 問題與現有替代方案初稿<textarea placeholder="產品或服務：
+主要使用者：
+情境與問題：
+造成的影響：
+現有替代方案：
+已知依據／待驗證假設：" rows="5"></textarea></label></section><section id="collaborate" class="lesson"><header class="lesson-head"><div class="num">03</div><div><p class="meta">協作說明 · 原 PPT 第 2 頁 · 建議 5 分鐘</p><h2>掌握與 AI 協作的方法</h2></div></header><p class="goal"><b>本節目標</b>　掌握每個練習都會使用的四步循環，並保留人的判斷。</p><ol class="steps"><li><strong>初步洞察：</strong>把上一節的人、情境、問題與現有做法交給 AI。不要只輸入“幫我想一個產品”。</li><li><strong>拓展思路：</strong>請 AI 找出遺漏、模糊處和待驗證假設。它提出的可能性需要你判斷。</li><li><strong>共同迭代：</strong>逐一回答關鍵問題，修正不符合實際的內容。若資料不足，直接說明“不知道，請標為待驗證”。</li><li><strong>專業判斷：</strong>團隊選擇最終表述，保留依據與未知事項，再儲存本節成果。</li></ol><div class="prompt"><div class="prompt-head"><strong>所有練習通用 · 修正 AI 的理解</strong><button class="copy" type="button">複製提示詞</button></div><pre>你剛才的理解中，[指出具體句子] 需要修改為 [你們實際的情況]。
+我們已知的是：[列出依據]。
+尚不確定的是：[列出未知事項]，請標為待驗證，不要寫成事實。
+請據此更新，並說明哪些內容仍需要我們判斷。</pre></div><aside class="hint">AI 提問或請你確認摘要是技能流程的一部分。讀完後可回復“理解正確，請繼續”，或具體指出要修改的地方。需要換新對話時，把前一節已確認的成果一併貼上。</aside><div class="checks"><h3>完成檢查</h3><label><input type="checkbox" class="task-check"> <span>我知道 AI 的建議與客戶證據不同。</span></label><label><input type="checkbox" class="task-check"> <span>我能修正 AI 的理解，並在儲存成果前作出判斷。</span></label></div></section><section id="discovery-demo" class="lesson"><header class="lesson-head"><div class="num">04</div><div><p class="meta">講師示範 / 學員跟做 · 原 PPT 第 4 頁 · 建議 8 分鐘</p><h2>問題探索：跟做授信案例</h2></div></header><p class="goal"><b>本節目標</b>　使用 rpo-problem-discovery，找出問題陳述中尚未考慮的事項。</p><p><b>輸入：</b>授信案例的使用者、問題和現有做法。<br><b>預期產出：</b>更清楚的問題、現有替代方案，以及關鍵待驗證事項。</p><ol class="steps"><li>在已安裝技能的課堂專案中打開一個對話，複製下面的示例提示詞。</li><li>傳送後，先查看 AI 是否使用了 <code>rpo-problem-discovery</code>。它可能先提出一個最關鍵的問題。</li><li>按練習情境回答。沒有資料時可寫“這是課堂假設，請標為待驗證，並依現有資訊繼續”。</li><li>如果 AI 要求確認摘要，檢查角色、情境與現有做法後再確認。</li><li>比較修改前後的問題描述，找出一項新增洞察與一項仍需驗證的假設。</li></ol><div class="prompt"><div class="prompt-head"><strong>授信案例 · 問題探索</strong><button class="copy" type="button">複製提示詞</button></div><pre>{{CALL}}rpo-problem-discovery
+請用繁體中文幫我檢查以下問題還有哪些遺漏。先聚焦初始問題與現有替代方案。
+這是課堂假設案例，不是已完成客戶驗證的事實。
+產品方向：企業授信協作。
+目標使用者：負責跟進授信申請的業務人員，以及與他們交接的徵信和授信審查人員。
+問題：進度不透明，反復錄入和查詢，跨部門補材料慢。
+現有替代方案：結合現有授信系統、Excel、郵件和電話跟進。
+請區分已提供的資訊、推論與待驗證假設。需要補充時，一次問一個關鍵問題。最後整理可放入畫布的“問題”和“現有替代方案”。</pre></div><aside class="hint">PPT 中的 <code>/Initial Problem Discovery</code> 是展示寫法。本儲存庫的實際技能名是 <code>rpo-problem-discovery</code>，複製本指南的完整小寫名稱即可。</aside><div class="checks"><h3>完成檢查</h3><label><input type="checkbox" class="task-check"> <span>得到問題與現有替代方案兩部分內容。</span></label><label><input type="checkbox" class="task-check"> <span>至少識別出一項原始描述中模糊或遺漏的內容。</span></label><label><input type="checkbox" class="task-check"> <span>新增假設已標注，沒有被當成已證實事實。</span></label></div><label class="note-label">示範觀察<textarea placeholder="AI 追問了什麼：
+修正後的問題：
+新發現的遺漏：
+仍待驗證的假設：" rows="5"></textarea></label></section><section id="discovery-practice" class="lesson"><header class="lesson-head"><div class="num">05</div><div><p class="meta">團隊實作 · 原 PPT 第 5 頁 · 建議 12 分鐘</p><h2>問題探索：練習你們的產品</h2></div></header><p class="goal"><b>本節目標</b>　把第 02 節初稿整理成後續價值主張可以使用的問題定義。</p><ol class="steps"><li>取出第 02 節的問題初稿。把下方所有方括號替換為你們的內容。</li><li>傳送提示詞，逐一回答 AI 的必要問題。如果你們有多個角色，先選擇本輪主要服務的對象。</li><li>閱讀 AI 摘要，明確確認或修正。不能確定的內容保留為待驗證。</li><li>請 AI 交付精簡版本，再由團隊檢查是否符合真實情境。</li><li>儲存最終稿。下一節寫願景時，需要繼續使用同一個主要使用者和問題。</li></ol><div class="prompt"><div class="prompt-head"><strong>你們的產品 · 問題探索</strong><button class="copy" type="button">複製提示詞</button></div><pre>{{CALL}}rpo-problem-discovery
+請用繁體中文幫我們檢查遺漏，並整理初始問題。
+產品或服務：[填寫產品或服務]
+主要使用者：[填寫本輪優先服務的對象]
+使用情境：[填寫何時、在哪裡、進行什麼工作]
+目前的問題與影響：[貼上第 02 節的初稿]
+現有替代方案：[填寫實際使用的工具、流程與人工做法]
+依據與假設：[說明哪些來自實際觀察，哪些尚未驗證]
+請先聚焦問題，不急著設計功能。需要補充時一次問一個關鍵問題。
+最後輸出：問題、現有替代方案、關鍵假設與待驗證事項。</pre></div><div class="checks"><h3>完成檢查</h3><label><input type="checkbox" class="task-check"> <span>問題說明瞭具體困難與影響，沒有直接寫成一份功能清單。</span></label><label><input type="checkbox" class="task-check"> <span>替代方案反映現有做法，沒有把未知的競品使用情況當成事實。</span></label><label><input type="checkbox" class="task-check"> <span>團隊確認了最終稿，並留下待驗證事項。</span></label></div><label class="note-label">產出 02 · 確認後的問題定義<textarea placeholder="主要使用者與情境：
+問題（Problem）：
+現有替代方案（Existing Alternatives）：
+關鍵假設：
+後續可向誰確認、確認什麼：" rows="5"></textarea></label></section><section id="vision" class="lesson"><header class="lesson-head"><div class="num">06</div><div><p class="meta">手寫練習 · 原 PPT 第 6 頁 · 建議 8 分鐘</p><h2>建立七行願景初稿</h2></div></header><p class="goal"><b>本節目標</b>　根據問題定義，寫出簡潔、可轉述的產品願景或定位。</p><p>本節先由團隊寫初稿，下一節再用 <code>rpo-value-proposition</code> 優化。以下七行沿用教材結構，也與儲存庫技能的輸出格式對應。</p><ol class="steps"><li>把第 05 節確認的主要使用者寫進第一行，把他們的關鍵需求寫進第二行。</li><li>寫出產品名稱與產品類別，再描述它預期幫助使用者完成什麼。</li><li>選擇有意義的替代做法，例如現有系統、Excel、郵件與電話。</li><li>寫出計劃提供的關鍵能力與差異。尚未實現或驗證的內容要明確標注。</li><li>整組朗讀一次，檢查是否容易理解、是否能濃縮成一兩句話。</li></ol><div class="prompt"><div class="prompt-head"><strong>七行願景模板 · 先在團隊內填寫</strong><button class="copy" type="button">複製提示詞</button></div><pre>對於 [目標客戶]
+他們 [有某項困擾、需求或期待]
+[產品或服務名稱]
+是一種 [概括描述]
+能夠 [解決關鍵問題的能力]
+不同於 [替代產品、服務或現有做法]
+我們的產品 [關鍵功能、必要配套與差異]
+
+補充說明：已實現的能力是 [填寫]；計劃中或待驗證的是 [填寫]。</pre></div><aside class="hint">“更智能、更先進、更好用”仍然太抽象。試著寫清楚使用者會完成什麼、減少什麼困難。七行格式是課堂與技能採用的改寫模板，不是書籍原文的逐字引用。</aside><div class="checks"><h3>完成檢查</h3><label><input type="checkbox" class="task-check"> <span>七行完整，而且前後圍繞同一個主要客群。</span></label><label><input type="checkbox" class="task-check"> <span>核心價值回應了上一節選定的問題。</span></label><label><input type="checkbox" class="task-check"> <span>能力與差異有具體含義，並標注計劃或假設。</span></label></div><label class="note-label">產出 03 · 七行願景初稿<textarea placeholder="對於……
+他們……
+產品或服務名稱……
+是一種……
+能夠……
+不同於……
+我們的產品……" rows="5"></textarea></label></section><section id="value-demo" class="lesson"><header class="lesson-head"><div class="num">07</div><div><p class="meta">講師示範 / 學員跟做 · 原 PPT 第 7 頁 · 建議 8 分鐘</p><h2>價值主張：跟做優化案例</h2></div></header><p class="goal"><b>本節目標</b>　用 rpo-value-proposition 檢查客群、需求、價值與差異是否清楚。</p><ol class="steps"><li>使用下面的授信案例。注意其中的產品能力屬於計劃，尚未證明效果。</li><li>傳送提示詞後，閱讀 AI 對客群、需求、能力和替代方案的摘要。</li><li>按案例修正或確認摘要。若 AI 增加未提供的功能、資料或效果，請要求刪除或改為假設。</li><li>比較七行初稿與優化稿：是否更具體？是否仍然符合原意？</li><li>保留一處你認為有幫助的修改，並說明原因。</li></ol><div class="prompt"><div class="prompt-head"><strong>授信案例 · 價值主張優化</strong><button class="copy" type="button">複製提示詞</button></div><pre>{{CALL}}rpo-value-proposition
+請用繁體中文優化以下七行價值主張。這是課堂假設案例，所有產品能力均為計劃，效果尚未驗證。
+對於業務量大、跨部門交接頻繁的分行與授信中心，以及其中的公司金融業務、徵信和授信審查人員，
+他們需要掌握授信業務進度和待補材料，減少重復錄入、查詢和跨部門催件的時間。
+企業授信工作平台
+是一種整合業務進度、材料和操作流程的授信協作平台，
+能夠讓同事更容易掌握業務狀態和待補材料，改善交接並及早發現流程瓶頸。
+不同於借助現有授信系統、Excel、郵件和電話分頭跟進的做法，
+我們的產品計劃以進度和待補材料看板集中展示業務資訊，並逐步實現資料自動填充和審核校驗，讓同事有更多時間審查授信業務。
+請檢查目標客群是否過廣、價值是否明確、差異是否有依據。先摘要並讓我確認，再輸出七行版本及必要的待驗證事項。</pre></div><details><summary>PPT 的另一個例子：Tesla Model 3（選做）</summary><p>保留原教材的比較結構作為練習材料。下面涉及價格、排放與續航的表述是原文主張，未經本指南驗證，不能視為目前產品事實。重點練習如何要求 AI 檢查比較條件。</p><div class="prompt"><div class="prompt-head"><strong>Tesla 原文 · 查證與改寫練習</strong><button class="copy" type="button">複製提示詞</button></div><pre>{{CALL}}rpo-value-proposition
+請用繁體中文檢查並優化以下教材示例：
+對於普通駕駛者
+他們希望獲得更好的駕駛體驗
+Tesla Model 3
+是一款電動車
+價格實惠、零排放，續航達 300 英里
+不同於 Nissan Leaf
+我們的產品價格如 Prius，駕駛感受如 Porsche
+
+以上是待審查的教材原文，不代表目前事實。
+請先檢查目標客群、價格和性能比較是否具體且有依據。涉及車型、市場、年份、配置和排放口徑時，指出缺失條件，必要時查閱官方來源；查不到就標為待驗證，不要假定這些主張成立。確認摘要後再改寫七行版本。</pre></div></details><div class="checks"><h3>完成檢查</h3><label><input type="checkbox" class="task-check"> <span>七行表達仍能對應客群、需求、產品、類別、價值、替代方案與差異。</span></label><label><input type="checkbox" class="task-check"> <span>未把計劃中的能力改寫為已實現成果。</span></label><label><input type="checkbox" class="task-check"> <span>能說明至少一處修改為何更清楚。</span></label></div><label class="note-label">示範觀察<textarea placeholder="我選擇的案例：
+優化前後最有幫助的變化：
+需要保留或修正的內容：
+待驗證的主張：" rows="5"></textarea></label></section><section id="value-practice" class="lesson"><header class="lesson-head"><div class="num">08</div><div><p class="meta">團隊實作 · 原 PPT 第 8 頁 · 建議 12 分鐘</p><h2>價值主張：優化你們的電梯演講</h2></div></header><p class="goal"><b>本節目標</b>　形成團隊認同、容易向別人介紹的七行價值主張。</p><ol class="steps"><li>複製第 06 節的七行願景初稿，並帶上第 05 節的問題定義與現有替代方案。</li><li>把這些內容填入下方提示詞，傳送給 AI。</li><li>回答關鍵問題並確認摘要。若 AI 所選客群與你們不同，先糾正再繼續。</li><li>檢查七行輸出，特別留意“能夠”和“我們的產品”兩行是否有未經證實的效果或差異。</li><li>由一位組員朗讀或轉述，其他組員檢查是否聽得懂產品服務誰、解決什麼問題，以及為何值得嘗試。</li></ol><div class="prompt"><div class="prompt-head"><strong>你們的產品 · 價值主張優化</strong><button class="copy" type="button">複製提示詞</button></div><pre>{{CALL}}rpo-value-proposition
+請用繁體中文優化我們產品的電梯演講，保留七行結構。
+已確認的問題與現有替代方案：
+[貼上第 05 節成果]
+七行願景初稿：
+[貼上第 06 節成果]
+已實現並有依據的能力：[填寫；沒有就寫“暫無”]
+計劃中或待驗證的能力與差異：[填寫]
+請先檢查客群、需求、產品能力、比較對象與主要差異，並讓我確認摘要。
+最終輸出七行價值主張，簡短列出必要假設與待驗證事項，不要添加未經證實的資料或功能。</pre></div><div class="checks"><h3>完成檢查</h3><label><input type="checkbox" class="task-check"> <span>團隊認可最終七行表述。</span></label><label><input type="checkbox" class="task-check"> <span>同組人員能用自己的話解釋目標客戶、關鍵問題和主要價值。</span></label><label><input type="checkbox" class="task-check"> <span>差異與能力有依據，或清楚標為計劃／待驗證。</span></label></div><label class="note-label">產出 04 · 確認後的價值主張<textarea placeholder="最終七行版本：
+
+已知依據：
+計劃與待驗證事項：" rows="5"></textarea></label></section><section id="mvp-plan" class="lesson"><header class="lesson-head"><div class="num">09</div><div><p class="meta">方案練習 · 原 PPT 第 9 頁 · 建議 10 分鐘</p><h2>MVP：先設計最小試點</h2></div></header><p class="goal"><b>本節目標</b>　把價值主張轉成能測試關鍵假設的最小方案。</p><p>MVP（最小可行產品）用盡量少的投入，讓早期使用者體驗核心價值，並獲得判斷依據。手動服務或現有工具也可以構成試點。</p><div class="table-wrap"><table><thead><tr><th>問題</th><th>備選方案</th><th>MVP 試點</th><th>驗證方式</th></tr></thead><tbody><tr><td>反復追問申請進度</td><td>讓同事自行查詢目前狀態</td><td>一個部門使用共享表格，由專人手動更新狀態</td><td>比較試點前後每件申請的追問次數，並檢查同事能否找到所需狀態</td></tr></tbody></table></div><p class="caption">沿用教材的假設案例。共享表格能否減少追問，需要通過試點驗證。</p><ol class="steps"><li>從第 08 節價值主張中選出本輪最需要驗證的一項價值，例如“讓同事自行掌握申請進度”。</li><li>寫出關鍵假設：“如果目標使用者能自行查詢目前狀態，就會減少向他人追問。”</li><li>比較可行做法，優先考慮現有工具與人工服務。選定一個部門、一個流程或一小組使用者。</li><li>寫出使用者如何完成核心任務，以及誰負責更新資料、多久更新一次。</li><li>在試點前約定觀察期間、基準、衡量指標與成功門檻。尚無基準時先安排收集，不編造現有資料。</li><li>寫出結果如何影響決定：什麼情況下繼續、調整或停止。</li></ol><div class="example"><h3>教學補充 · 把驗證標準寫得可執行</h3><p>示例假設：先觀察 1 周作為基準，再試點 2 周；用“同期追問總次數 ÷ 同期申請件數”計算每件申請平均追問次數。團隊可暫定降低 30% 為討論起點，並檢查使用者能否找到正確狀態。</p><p><strong>上述週期與 30% 均為教學示例，不是 PPT 的既定要求或真實成效。</strong>團隊應根據業務量和資料質量調整，保持前後記錄口徑一致。若基準為 0，不用百分比降幅作為指標。</p></div><div class="checks"><h3>完成檢查</h3><label><input type="checkbox" class="task-check"> <span>本輪只圍繞一項關鍵價值與假設。</span></label><label><input type="checkbox" class="task-check"> <span>試點對象、最小做法、負責人和更新規則清楚。</span></label><label><input type="checkbox" class="task-check"> <span>驗證包含基準、指標、期間與待團隊確認的成功門檻。</span></label></div><label class="note-label">產出 05 · 最小試點初稿<textarea placeholder="目標使用者與核心問題：
+要驗證的假設：
+最小做法與使用流程：
+試點範圍與負責人：
+資料更新規則：
+基準與收集方法：
+指標、期間、成功門檻：
+繼續／調整／停止條件：" rows="5"></textarea></label></section><section id="mvp-practice" class="lesson"><header class="lesson-head"><div class="num">10</div><div><p class="meta">團隊實作 · 原 PPT 第 10 頁 · 建議 15 分鐘</p><h2>MVP：用 Skill 確定第一版範圍</h2></div></header><p class="goal"><b>本節目標</b>　使用 rpo-mvp，把目前想法縮小成一份可試點、可驗證的方案。</p><ol class="steps"><li>把已確認的問題、價值主張及第 09 節試點初稿放在一起。補充現實限制，例如時間、人力、可用工具。</li><li>傳送下方提示詞，明確本輪任務是規劃範圍。</li><li>檢查 AI 是否只保留一件核心工作，是否考慮手動或現有工具，以及使用者如何獲得核心價值。</li><li>刪去不影響本輪驗證的功能。例如授信進度試點未必需要自動填充、審核校驗或全行系統整合。</li><li>檢查指標、基準、週期與成功門檻。未經確認的數值和效果應保留為建議或假設。</li><li>團隊作出範圍決定，並儲存最終試點方案。課堂完成的是規劃；試點結果需要實際執行後才能得知。</li></ol><div class="prompt"><div class="prompt-head"><strong>你們的產品 · 第一版 MVP 範圍</strong><button class="copy" type="button">複製提示詞</button></div><pre>{{CALL}}rpo-mvp
+請用繁體中文，根據以下情況幫我們確定第一版 MVP 的具體範圍。本輪只制定試點方案。
+已確認的問題與現有替代方案：
+[貼上第 05 節成果]
+已確認的價值主張：
+[貼上第 08 節成果]
+最小試點初稿：
+[貼上第 09 節成果]
+時間、人力與工具限制：[填寫]
+產品情境：[內部工作工具／對外商業產品，請選一項]
+請輸出：
+1. 單一核心任務與本輪關鍵假設。
+2. 最簡單的實現方式，優先考慮人工與現有工具，並寫出使用者操作流程。
+3. 本輪包含與暫不包含的範圍，說明取捨理由。
+4. 最短可執行的交付計劃、負責人及必要依賴。
+5. 試點對象、基準、指標、週期、成功門檻，以及繼續／調整／停止條件。
+6. 如何收集使用回饋，以及尚待確認的事項。
+若是內部工具，請用採用意願、節省的工作量和試點成本討論價值，不預設要求對內收費；若是商業產品，可補充初始定價假設與驗證方式。
+不要把建議目標寫成真實成果，未知資料請明確標記。</pre></div><aside class="hint">儲存庫中的 <code>rpo-mvp</code> 技能原本偏向創業產品，包含定價與收費思考。授信平台屬於內部工具時，應像上方提示詞一樣說明情境，讓輸出貼合內部試點。教材要求的基準、指標和成功門檻也已明確加入提示詞。</aside><div class="checks"><h3>完成檢查</h3><label><input type="checkbox" class="task-check"> <span>第一版只聚焦一項核心工作，範圍與暫不做的事項明確。</span></label><label><input type="checkbox" class="task-check"> <span>使用者操作流程、負責人、時間與必要依賴可執行。</span></label><label><input type="checkbox" class="task-check"> <span>驗證計劃包含基準、指標、期間、門檻和回饋方法。</span></label><label><input type="checkbox" class="task-check"> <span>團隊已決定採用哪些建議，並保留未知事項。</span></label></div><label class="note-label">產出 06 · 最終 MVP 試點方案<textarea placeholder="單一核心任務：
+關鍵假設：
+最簡單實現方式與使用者流程：
+本輪包含：
+暫不包含與理由：
+負責人、時間、依賴：
+基準、指標、週期與門檻：
+回饋收集方式：
+繼續／調整／停止條件：
+待確認事項：" rows="5"></textarea></label></section><div class="finish" id="finish"><p class="eyebrow" style="color:#c7dbbc">課堂收束</p><h2>用三份成果，說明你們的產品判斷</h2><ol><li><b>問題定義：</b>誰在什麼情境遇到困難，目前如何處理？</li><li><b>七行價值主張：</b>服務誰、提供什麼價值，以及與替代做法有何差異？</li><li><b>MVP 試點方案：</b>先驗證什麼、做多小、如何決定下一步？</li></ol><p>建議每組用 3 分鐘分享，再說明一個尚未驗證、最可能改變方案的假設。</p><button type="button" class="export">匯出課堂記錄</button></div>
+<div class="support" id="help"><h2>遇到問題時，從這裡排查</h2>
+<details><summary>AI 說找不到 Skill</summary><p>核對工作資料夾是否與安裝時相同，以及技能目錄中是否有 SKILL.md。Codex 使用 .agents/skills/，Claude Code 使用 .claude/skills/。確認名稱是 rpo-problem-discovery，而不是帶空格的展示標題。重新打開專案或開啟新對話後再檢查。若仍未載入，把完整錯誤和實際路徑交給講師。</p></details>
+<details><summary>GitHub 無法存取，或安裝被權限阻止</summary><p>讓工具說明失敗的是下載、寫入還是識別。請講師提供來源已核對的完整技能目錄，再放入所用工具的專案技能目錄。不要只複製網頁上一小段文字，也不要僅因文件存在就判斷安裝成功。</p></details>
+<details><summary>AI 一直提問，暫時沒有最終稿</summary><p>先回答目前最重要的問題。遇到未知資訊可回復：“這是課堂練習，請依目前資訊與合理假設先生成初稿，標明待驗證事項。”當工具請你確認摘要時，明確確認或糾正。先前未回復的問題不能算作已確認。</p></details>
+<details><summary>AI 編出了資料、功能或差異</summary><p>指出具體句子，要求刪除，或標為建議與假設。請它分別列出使用者提供的資訊、可查證的事實和推論。課堂沒有完成客戶驗證時，不把結果寫成已取得的效益。</p></details>
+<details><summary>換了對話，AI 忘了前一節內容</summary><p>將上一節確認後的成果貼到新對話。後續練習使用同一產品、同一主要客群和同一核心問題。工作資料夾中的可選 RPO-CONTEXT.md 可儲存共用背景，但本課不要求建立，也不需要為此額外安裝技能。</p></details>
+<details><summary>複製、儲存或列印沒有預期效果</summary><p>可直接選中提示詞手動複製。頁面嘗試把勾選與筆記儲存在目前瀏覽器，本機文件或隱私模式可能限制儲存；換瀏覽器、移動文件也可能無法恢復。請用“匯出課堂記錄”下載文字備份。列印前可選擇“另存為 PDF”；只有指南閱讀、填寫和匯出可離線進行，AI 對話與安裝仍需相應網路和工具。</p></details>
+<h2>教材順序對照與使用範圍</h2><div class="table-wrap"><table><thead><tr><th>指南章節</th><th>原 PPT 頁碼</th><th>本節用途</th></tr></thead><tbody>
+<tr><td>01 安裝並驗證 Skill</td><td>3</td><td>按本次要求提前至第一步</td></tr><tr><td>02 定義問題</td><td>1</td><td>保留 8 分鐘團隊討論</td></tr><tr><td>03 AI 協作方法</td><td>2</td><td>說明四步循環</td></tr><tr><td>04–05 問題探索</td><td>4–5</td><td>先授信示範，再練自己的產品</td></tr><tr><td>06 七行願景</td><td>6</td><td>先寫團隊初稿</td></tr><tr><td>07–08 價值主張</td><td>7–8</td><td>案例優化，再練電梯演講</td></tr><tr><td>09–10 MVP</td><td>9–10</td><td>先設計試點，再用技能縮小範圍</td></tr>
+</tbody></table></div>
+<p class="source">主要教材：《AI练习.pptx》10 頁。除原教材的 8 分鐘討論外，本指南的建議時長、操作細節、檢查表、記錄欄和補充驗證示例均為教學整理。建議安排約 100–120 分鐘，並按學員熟悉程度調整。本課只覆蓋教材中的 3 個 Skill，儲存庫中的其他技能不列入必做練習。</p>
+<h3>安裝與技能說明來源</h3><ul class="source"><li><a href="https://github.com/WeAgileio/rpo-skills/">rpo-skills 儲存庫</a>：本指南核對了提供工作區內的 README 與三個 SKILL.md。技能路徑以本版教材隨附的專案為準。</li><li><a href="../skills/rpo-problem-discovery/SKILL.md">rpo-problem-discovery</a>、<a href="../skills/rpo-value-proposition/SKILL.md">rpo-value-proposition</a>、<a href="../skills/rpo-mvp/SKILL.md">rpo-mvp</a>：技能名稱、預期流程與輸出參考對應的技能說明檔。</li><li><a href="https://learn.chatgpt.com/docs/build-skills">OpenAI 技能文件</a>：專案 .agents/skills 路徑。Codex 的 $名稱 呼叫示例同時參考本機儲存庫 README。</li><li><a href="https://code.claude.com/docs/en/skills">Claude Code 技能文件</a>：專案 .claude/skills 路徑與 /名稱 呼叫方式。</li></ul></div>
+<footer>根據教材整理 · 2026-11-18 · 繁體中文課堂版<br>本檔案不自動安裝 Skill，也不向 AI 服務傳送筆記。所有提示詞均需由學員複製到自己的工具中執行。</footer></main></div><div id="toast" role="status" aria-live="polite"></div><script>
+const config={codex:{name:'Codex',dir:'.agents/skills/',call:'$'},claude:{name:'Claude Code',dir:'.claude/skills/',call:'/'}};
+const key='rpo-ai-class-guide-v1';let saved={};let storageOK=true;
+try{saved=JSON.parse(localStorage.getItem(key)||'{}')}catch{storageOK=false}
+const pre=[...document.querySelectorAll('.prompt pre')];pre.forEach(p=>p.dataset.template=p.textContent);
+const checkboxes=[...document.querySelectorAll('.task-check')];const notes=[...document.querySelectorAll('textarea')];
+const tool=document.querySelector('#tool');tool.value=config[saved.tool]?saved.tool:'codex';
+checkboxes.forEach((x,i)=>{x.checked=!!saved.checks?.[i]});notes.forEach((x,i)=>{x.value=saved.notes?.[i]||''});
+function tell(t){document.querySelector('#toast').textContent=t;clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>document.querySelector('#toast').textContent='',2800)}
+function progress(){const n=checkboxes.filter(x=>x.checked).length;document.querySelector('progress').max=checkboxes.length;document.querySelector('progress').value=n;document.querySelector('#progress-text').textContent=`已檢查 ${n} / ${checkboxes.length} 項`}
+function save(){progress();try{localStorage.setItem(key,JSON.stringify({tool:tool.value,checks:checkboxes.map(x=>x.checked),notes:notes.map(x=>x.value)}))}catch{storageOK=false}document.querySelector('#notice').textContent=storageOK?'勾選與筆記嘗試儲存在目前瀏覽器。下課前請匯出記錄備份。':'瀏覽器未允許本機儲存，請在離開前匯出課堂記錄。'}
+function renderTool(){const c=config[tool.value];pre.forEach(p=>p.textContent=p.dataset.template.replaceAll('{{TOOL}}',c.name).replaceAll('{{DIR}}',c.dir).replaceAll('{{CALL}}',c.call));document.querySelector('#tool-help').textContent=`${c.name}：專案技能放在 ${c.dir}，本指南使用 ${c.call}技能名稱 呼叫。所有練習提示詞已同步調整。`;document.querySelector('#tree').textContent=`AI練習/\n└── ${c.dir}\n    ├── rpo-problem-discovery/\n    │   └── SKILL.md\n    ├── rpo-value-proposition/\n    │   └── SKILL.md\n    └── rpo-mvp/\n        └── SKILL.md\n\n如技能目錄附有其他資源，請一併保留。`;save()}
+tool.addEventListener('change',renderTool);checkboxes.forEach(x=>x.addEventListener('change',save));notes.forEach(x=>x.addEventListener('input',save));
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{const p=b.closest('.prompt').querySelector('pre');let ok=false;try{await navigator.clipboard.writeText(p.textContent);ok=true}catch{const ta=document.createElement('textarea');ta.value=p.textContent;ta.style.position='fixed';ta.style.opacity='0';document.body.append(ta);ta.select();try{ok=document.execCommand('copy')}catch{}ta.remove()}if(ok){const old=b.textContent;b.textContent='已複製';setTimeout(()=>b.textContent=old,1600);tell('已複製，請貼到 AI 對話框')}else{const range=document.createRange();range.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(range);tell('已選中文字，請使用系統複製快捷鍵')}}));
+function exportNotes(){let t='AI Skill 入門練習 · 課堂記錄\n工具：'+config[tool.value].name+'\n\n';document.querySelectorAll('.lesson').forEach(s=>{t+=s.querySelector('.num').textContent+' '+s.querySelector('h2').textContent+'\n';s.querySelectorAll('.task-check').forEach(c=>t+=(c.checked?'[完成] ':'[未完成] ')+c.nextElementSibling.textContent+'\n');s.querySelectorAll('textarea').forEach(n=>t+='\n'+(n.value||'（尚未填寫）')+'\n');t+='\n--------------------\n\n'});const url=URL.createObjectURL(new Blob([t],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='AI-Skill課堂記錄.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);tell('已生成課堂記錄下載')}
+document.querySelectorAll('.export').forEach(b=>b.addEventListener('click',exportNotes));
+let detailState=[];function preparePrint(){detailState=[...document.querySelectorAll('details')].map(d=>d.open);document.querySelectorAll('details').forEach(d=>d.open=true);notes.forEach(n=>{let d=n.parentElement.querySelector('.print-note');if(!d){d=document.createElement('div');d.className='print-note';n.after(d)}d.textContent=n.value||n.placeholder})}
+window.addEventListener('beforeprint',preparePrint);window.addEventListener('afterprint',()=>document.querySelectorAll('details').forEach((d,i)=>d.open=detailState[i]||false));document.querySelector('#print').addEventListener('click',()=>window.print());
+document.querySelector('#jump').addEventListener('change',ev=>{document.getElementById(ev.target.value)?.scrollIntoView({behavior:'instant'})});
+const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){document.querySelectorAll('.sidebar nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+entry.target.id));document.querySelector('#jump').value=entry.target.id}}),{rootMargin:'-10% 0px -70% 0px'});document.querySelectorAll('.lesson').forEach(x=>observer.observe(x));renderTool();
+</script></body></html>
