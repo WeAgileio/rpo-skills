@@ -213,6 +213,12 @@ rpo-skills/
 
 ## Release Notes
 
+### v0.2.0 — 2026-12-08
+
+- 破壞性變更：技能改用 rpo- 前綴，導航仍使用 $rpo。升級時請依 README 清單安裝新版技能，並更新提示詞中的舊名稱，例如將 $initial-problem-discovery 改為 $rpo-problem-discovery，將 $ac 改為 $rpo-acceptance-criteria。
+- 技能清單調整為 14 個，包含導航 $rpo 與 13 個可推薦的技能。已移除 brainstorm-experiments-new。
+- GitHub Pages 練習指南與兩份下載版指南改為繁體中文，並同步更新 Codex 和 Claude Code 的安裝路徑、呼叫範例與練習提示詞。
+
 ### v0.1.0 — 2026-11-18
 
 - 指南的「安装到当前工作文件夹」提示詞改為安裝倉庫中的全部 Skill，並保留安裝路徑確認、完整資源保留與安裝後讀取檢查要求。
