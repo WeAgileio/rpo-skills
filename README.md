@@ -25,7 +25,7 @@
 | [RPO-MVP（最小可行產品）](skills/rpo-mvp/SKILL.md) | `rpo-mvp` | 準備推出第一個產品，或需要縮小產品範圍 | 單一核心功能、最簡實作方式、短期交付範圍、初始定價與回饋蒐集方式 |
 | [RPO-價值主張](skills/rpo-value-proposition/SKILL.md) | `rpo-value-proposition` | 釐清產品定位、目標顧客需求與替代方案的差異 | 七行價值主張及必要的假設與待驗證事項 |
 | [RPO-產品目標](skills/rpo-product-goals/SKILL.md) | `rpo-product-goals` | 制定或檢視可衡量的產品目標 | 以 What、Why、KPI、ROI、Done by 整理的候選目標 |
-| [RPO-同步產品脈絡](skills/rpo-stp/SKILL.md) | `rpo-stp` | 將目前對話中的價值主張、產品目標與市場客群整理至專案背景 | `RPO-CONTEXT.md` 中有狀態與來源的產品脈絡 |
+| [RPO-同步產品脈絡](skills/rpo-sync-stp/SKILL.md) | `rpo-sync-stp` | 將目前對話中的價值主張、產品目標與市場客群整理至專案背景 | `RPO-CONTEXT.md` 中有狀態與來源的產品脈絡 |
 | [RPO-PBI 模板](skills/rpo-pbi-template/SKILL.md) | `rpo-pbi-template` | 將需求整理為產品待辦項目與故事 | User Story、Job Story 或 System Story，以及驗收標準 |
 | [RPO-需求釐清與分析](skills/rpo-requirement-refinement/SKILL.md) | `rpo-requirement-refinement` | 需求有歧義、需要確認問題與目標，或評估可行方向 | 確認後的需求理解、分析、建議方向與待驗證事項 |
 | [RPO-需求拆解](skills/rpo-split/SKILL.md) | `rpo-split` | 將需求、功能或 Epic 拆成可逐步交付的工作項目 | Backlog 拆解、驗收條件、依賴與交付建議 |
@@ -79,7 +79,7 @@ cp -R skills/rpo-explore-problems /path/to/your-project/.agents/skills/
 
 ## 專案基本設定
 
-除 `rpo-stp` 外，各技能開始工作時會讀取**目前工作專案根目錄**的 `RPO-CONTEXT.md`，作為共用背景；這個位置是使用技能的專案，而不是技能的安裝目錄。沒有該檔案或無法讀取時，技能仍會依原流程執行。當次使用者指示優先；重要資訊若互相衝突，技能會指出並釐清。
+除 `rpo-sync-stp` 外，各技能開始工作時會讀取**目前工作專案根目錄**的 `RPO-CONTEXT.md`，作為共用背景；這個位置是使用技能的專案，而不是技能的安裝目錄。沒有該檔案或無法讀取時，技能仍會依原流程執行。當次使用者指示優先；重要資訊若互相衝突，技能會指出並釐清。
 
 可在使用技能的專案根目錄建立 `RPO-CONTEXT.md`，例如：
 
@@ -93,7 +93,7 @@ cp -R skills/rpo-explore-problems /path/to/your-project/.agents/skills/
 - 輸出偏好：繁體中文，精簡條列。
 ```
 
-內容可依專案調整，並標示假設及待驗證資訊；避免放入密碼、API 金鑰等機密。技能只會取用與當次任務相關的內容。`rpo-stp` 則會讀取並更新此檔中的價值主張、產品目標與市場客群；如果檔案含有其他內容，會先詢問如何處理，避免刪除資料。新增讀取專案背景的技能時，應在其 `SKILL.md` 加入相同的讀取規則，讓單獨安裝時仍可使用。
+內容可依專案調整，並標示假設及待驗證資訊；避免放入密碼、API 金鑰等機密。技能只會取用與當次任務相關的內容。`rpo-sync-stp` 則會讀取並更新此檔中的價值主張、產品目標與市場客群；如果檔案含有其他內容，會先詢問如何處理，避免刪除資料。新增讀取專案背景的技能時，應在其 `SKILL.md` 加入相同的讀取規則，讓單獨安裝時仍可使用。
 
 ## 使用
 
@@ -141,7 +141,7 @@ $rpo-value-proposition 為協助小型團隊管理產品需求的工具撰寫價
 
 ```text
 $rpo-product-goals 根據目前產品背景，提出可衡量的候選產品目標。
-$rpo-stp 將這段對話中的價值主張、產品目標與市場客群同步到專案背景。
+$rpo-sync-stp 將這段對話中的價值主張、產品目標與市場客群同步到專案背景。
 $rpo-pbi-template 將這項需求整理成適合的故事與驗收標準。
 $rpo-requirement-refinement 先幫我釐清這項需求的問題、目標與限制，確認後再提出建議。
 $rpo-split 將這個功能拆成可逐步交付的 backlog 項目。
@@ -170,7 +170,7 @@ rpo-skills/
     ├── rpo-requirement-refinement/SKILL.md
     ├── rpo/SKILL.md
     ├── rpo-split/SKILL.md
-    ├── rpo-stp/SKILL.md
+    ├── rpo-sync-stp/SKILL.md
     └── rpo-value-proposition/SKILL.md
 ```
 

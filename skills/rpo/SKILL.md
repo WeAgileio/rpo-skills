@@ -31,7 +31,7 @@ description: 當使用者不知道該用哪個 rpo-skills 技能、請求推薦�
 | 將功能或 Epic 拆成可逐步交付的 backlog 項目 | `rpo-split` |
 | 只要撰寫或檢視 Given–When–Then 驗收情境 | `rpo-acceptance-criteria` |
 | 依產品價值與目標排序多項需求或 backlog | `rpo-priority` |
-| 將對話中已有的價值主張、產品目標及市場客群同步到 `RPO-CONTEXT.md` | `rpo-stp` |
+| 將對話中已有的價值主張、產品目標及市場客群同步到 `RPO-CONTEXT.md` | `rpo-sync-stp` |
 
 ## 容易混淆的情況
 

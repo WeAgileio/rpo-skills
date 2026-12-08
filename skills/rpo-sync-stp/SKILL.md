@@ -1,9 +1,9 @@
 ---
-name: rpo-stp
-description: 將目前對話中已產出的價值主張、產品目標及市場客群同步至專案的 PRD 背景；適用於使用者呼叫 stp 或要求同步這三類產品脈絡。
+name: rpo-sync-stp
+description: 將目前對話中已產出的價值主張、產品目標及市場客群同步至專案的 PRD 背景；適用於使用者呼叫 rpo-sync-stp 或要求同步這三類產品脈絡。
 ---
 
-# STP：同步產品脈絡
+# rpo-sync-stp：同步產品脈絡
 
 將目前對話中「rpo-value-proposition 的產出」、「rpo-product-goals 的產出」與「rpo-market-segments 的產出」整理為供後續 agent 使用的專案背景。使用者提到的 market-segements 指 market-segments。預設使用繁體中文，保留原有專有名詞。
 
