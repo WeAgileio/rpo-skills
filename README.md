@@ -8,7 +8,7 @@
 
 [線上閱讀指南](https://weagileio.github.io/rpo-skills/) · [HTML 原始檔](guide/index.html)
 
-指南提供安裝 Skill、定義問題、問題探索、願景與價值主張、MVP 五步練習，支援複製提示詞、記錄進度與列印。
+指南從安裝全部 Skill、寫下問題初稿開始，再透過九項技能練習整理客群、目標、產品待辦項目與驗收標準，支援複製提示詞、記錄進度與列印。
 
 網頁原始檔位於 `guide/index.html`。GitHub Pages 的發布來源設為 **GitHub Actions**；只有發布 GitHub Release 時，才會執行 `Deploy guide to GitHub Pages`，部署該 Release 標籤對應的 `guide/` 內容。一般推送至 `main`、僅推送標籤或儲存 Release 草稿皆不會觸發部署。
 
@@ -200,6 +200,11 @@ rpo-skills/
 「價值主張」依 Geoffrey A. Moore 的定位方法整理，七行格式及參考資料見 [技能說明](skills/rpo-value-proposition/SKILL.md)。
 
 ## Release Notes
+
+### v0.3.1 — 2026-12-09
+
+- 指南改為安裝全部 13 個 Skill，再依序完成九項 PO 與 AI 協作練習，從問題探索到驗收標準。
+- 線上版與下載版同步更新繁體中文提示詞、授信案例與製作者連結。線上版可逐項記錄 33 個完成檢查。
 
 ### v0.3.0 — 2026-12-08
 

@@ -1,238 +1,455 @@
 <!doctype html>
 <html lang="zh-TW">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="AI 與 Product Owner 協作練習：安裝 Skill、定義問題、問題探索、願景與價值主張、MVP。">
-<title>AI × Product Owner｜Skill 練習指南</title>
+<meta name="description" content="AI 與 Product Owner 協作：從安裝全部 Skill、探索問題與釐清價值，到撰寫待辦項目與驗收標準 的入門實作指南。">
+<title>AI × Product Owner · Skill 實作指南</title>
 <style>
-:root{--red:#c00000;--bright:#cc0000;--ink:#222;--muted:#666;--line:#e4e4e4;--paper:#f4f4f4;--teal:#347c7b;--navy:#173344;--sage:#d7dfdb}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:28px}body{margin:0;color:var(--ink);background:#fff;font:16px/1.8 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Microsoft JhengHei",sans-serif}a{color:var(--red);text-underline-offset:4px}button,input{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--teal);outline-offset:4px}button{border:1px solid var(--line);border-radius:5px;padding:8px 14px;background:#fff;color:var(--ink)}button:hover{border-color:var(--red);color:var(--red)}code{font:0.88em/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}p{margin:0 0 14px}h1,h2,h3,h4{line-height:1.35;margin:0}h3{font-size:18px;margin-bottom:14px}h4{font-size:16px;margin-bottom:8px}.topbar{border-top:6px solid var(--red);border-bottom:1px solid var(--line);padding:17px max(28px,calc((100vw - 1320px)/2));display:flex;justify-content:space-between;align-items:center;gap:20px}.brand{font-size:15px;font-weight:750;letter-spacing:.06em}.brand span{color:var(--red)}.topnote{font-size:13px;color:var(--muted)}.layout{max-width:1320px;margin:auto;display:grid;grid-template-columns:225px minmax(0,1fr);gap:56px;padding:48px 28px 0}.sidebar{align-self:start;position:sticky;top:30px}.eyebrow{font-size:12px;font-weight:750;letter-spacing:.12em;color:var(--red);margin-bottom:12px}.sidebar nav{display:grid;gap:7px;margin:20px 0 28px}.sidebar nav a{display:flex;gap:12px;align-items:center;text-decoration:none;color:#555;padding:11px 10px;border-left:3px solid transparent;font-size:14px;line-height:1.5}.sidebar nav a.active{color:var(--red);background:#fbf2f2;border-left-color:var(--red);font-weight:700}.navnum{font:600 12px/1.5 ui-monospace,monospace;color:#777}.sidebar nav a.active .navnum{color:var(--red)}.progress-caption{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}progress{width:100%;height:5px;border:none;background:#e8e8e8;accent-color:var(--red)}progress::-webkit-progress-bar{background:#e8e8e8}progress::-webkit-progress-value{background:var(--red)}.side-help{font-size:12px;color:#777;margin-top:16px}.hero{padding-bottom:36px;border-bottom:1px solid var(--line)}h1{font-size:clamp(30px,3.5vw,47px);font-weight:780;letter-spacing:-.035em;margin:13px 0 20px}h1 span{color:var(--red)}.lead{max-width:730px;font-size:18px;color:#555}.hero-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:23px}.tag{font-size:12px;border:1px solid var(--line);padding:3px 9px;border-radius:3px}.collab{padding:27px 0 36px}.collab h3{font-size:15px}.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.flow div{background:var(--paper);padding:16px 14px;border-top:2px solid var(--red)}.flow b{display:block;font-size:14px;color:var(--red);margin-bottom:4px}.flow span{font-size:12px;line-height:1.6;color:#666;display:block}.small{font-size:13px;color:var(--muted)}.section{padding:36px 0 42px;border-top:1px solid var(--line)}.section-head{display:flex;gap:19px;align-items:flex-start;margin-bottom:24px}.big-num{font-size:34px;line-height:1.2;font-weight:750;color:var(--red);letter-spacing:-.05em}.section h2{font-size:27px;margin-bottom:5px}.section-sub{font-size:14px;color:#666;margin:0}.cols{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:28px}.steps{list-style:none;padding:0;counter-reset:step;margin:0}.steps li{position:relative;padding-left:32px;margin-bottom:19px;font-size:14px;line-height:1.8}.steps li:before{counter-increment:step;content:counter(step);position:absolute;left:0;top:2px;width:21px;height:21px;display:grid;place-items:center;border:1px solid #ddd;border-radius:50%;font:700 11px/1 sans-serif;color:var(--red)}.steps strong{display:block;font-size:15px;margin-bottom:2px}.prompt{background:var(--paper);border:1px solid #e8e8e8;border-radius:5px;overflow:hidden;margin-bottom:14px}.prompt-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 15px;border-bottom:1px solid #dedede;font-size:12px;font-weight:700}.copy{font-size:12px;padding:4px 10px;white-space:nowrap}.prompt pre,.example pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;font:14px/1.9 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Microsoft JhengHei",sans-serif;margin:0;padding:17px 18px}.hint{border-left:3px solid var(--red);padding:10px 14px;background:#fcf5f5;font-size:13px;margin:16px 0}.paths{display:grid;gap:9px;margin:16px 0}.paths div{font-size:12px;padding:10px 12px;background:#f8f8f8}.paths b{display:block;margin-bottom:3px}.paths code{font-size:12px}.skill-label{color:var(--red);font-size:12px;letter-spacing:0;margin:0 0 9px}.result{margin-top:24px;padding:17px 20px;background:#fafafa;border:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center}.result p{font-size:14px;margin:0}.result strong{color:var(--red);margin-right:7px}.done{font-size:13px;display:flex;align-items:center;gap:8px;white-space:nowrap;cursor:pointer}.done input{width:18px;height:18px;accent-color:var(--red)}details{border:1px solid var(--line);border-radius:4px;margin-top:14px}summary{padding:12px 15px;font-size:13px;font-weight:650;cursor:pointer}details .inside{padding:0 16px 15px;font-size:13px}.example{border-left:3px solid #bbb;background:#fafafa;margin-top:18px}.example .label{display:block;font-size:11px;color:#666;letter-spacing:.05em;padding:12px 17px 0}.example pre{font-size:13px;padding-top:7px}.checklist{margin:9px 0 0;padding-left:19px;font-size:13px}.checklist li{margin-bottom:4px}.mvp .example{border-color:var(--teal);background:#f1f5f3}.mvp .example .label{color:var(--teal)}.mvp .result{background:#f1f5f3;border-color:var(--sage)}.mvp .result strong{color:var(--teal)}.mvp .hint{border-color:var(--teal);background:#f1f5f3}.handover{margin-top:5px;padding:26px;border:1px solid var(--line);border-top:3px solid var(--red)}.handover-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 30px}.handover-grid p{font-size:14px;margin:0}.handover-grid b{color:var(--red);margin-right:9px}.sources{margin-top:28px;font-size:12px;color:#777;line-height:1.9}.sources a{color:#666}.author{border-top:1px solid var(--line);margin-top:30px;padding:25px 0 40px;color:#666;font-size:12px}.author h2{font-size:16px;color:#444;margin-bottom:12px}.author p{margin-bottom:10px}.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;border-radius:6px;padding:10px 20px;font-size:13px;z-index:5;box-shadow:0 5px 25px #0002;max-width:90vw;text-align:center}.toast[hidden]{display:none}.skip{position:absolute;top:-60px;left:20px;background:#fff;padding:8px;z-index:10}.skip:focus{top:10px}.footerline{display:flex;justify-content:space-between;gap:15px;border-top:1px solid var(--line);padding:15px 0 28px;font-size:11px;color:#777}
-@media(min-width:1500px){.layout{gap:68px}}
-@media(max-width:1000px){.layout{grid-template-columns:175px minmax(0,1fr);gap:28px}.cols{grid-template-columns:1fr}.flow{grid-template-columns:repeat(2,1fr)}.result{grid-template-columns:1fr}.section h2{font-size:25px}}
-@media(max-width:680px){html{scroll-padding-top:16px}.topbar{padding:13px 20px}.topnote{display:none}.layout{display:block;padding:22px 20px 0}.sidebar{position:static;margin-bottom:26px}.sidebar>.eyebrow,.side-help{display:none}.sidebar nav{grid-template-columns:repeat(5,1fr);gap:5px;margin:0 0 12px}.sidebar nav a{display:block;text-align:center;padding:8px 3px;font-size:11px;border-left:0;border-bottom:2px solid transparent}.sidebar nav a.active{border-bottom-color:var(--red)}.navnum{display:block;font-size:11px;margin-bottom:3px}.sidebar nav a span:last-child{display:block}.progress-caption{font-size:11px}.hero{padding-bottom:25px}h1{font-size:34px}.lead{font-size:16px}.hero-meta{margin-top:17px}.flow{gap:8px}.flow div{padding:13px}.section{padding-top:28px}.section-head{gap:14px}.big-num{font-size:30px}.section h2{font-size:23px}.cols{gap:17px}.prompt pre{font-size:13px}.handover{padding:21px}.handover-grid{grid-template-columns:1fr}.footerline{font-size:10px}.result{padding:15px}.done{white-space:normal}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media print{@page{margin:15mm}body{font-size:11pt}.sidebar,.topbar button,.copy,.toast,.done,.skip,.side-help{display:none!important}.layout{display:block;max-width:none;padding:0}.topbar{padding:10px 0}.hero{padding-top:20px}h1{font-size:30pt}.lead{font-size:13pt}.cols{display:block}.section{break-before:page;padding-top:18px}.prompt,.example,.result,.steps li,.flow{break-inside:avoid}.prompt pre,.example pre{font-size:10pt}.prompt{background:#f4f4f4!important;print-color-adjust:exact}.flow{grid-template-columns:repeat(4,1fr)}details{display:block}.sources,.author{font-size:9pt}.handover{break-before:page}a{color:inherit;text-decoration:none}.footerline{padding-bottom:0}.topnote{display:block}.section h2{font-size:23pt}.steps li{margin-bottom:10px}.hero-meta{margin-top:10px}}
+:root{--red:#c00000;--bright:#cc0000;--ink:#222;--muted:#666;--line:#e2e2e2;--paper:#fff;--soft:#f4f4f4;--blush:#fff5f3;--teal:#347c7b;--navy:#173344;--greenline:#d7dfdb;--radius:10px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:30px}body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Microsoft JhengHei",sans-serif;font-size:16px;line-height:1.8}a{color:var(--red);text-underline-offset:4px}button,select,input{font:inherit}button,select{cursor:pointer}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--teal);outline-offset:4px}button{border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);padding:8px 14px;line-height:1.4}button:hover{border-color:var(--red);color:var(--red)}h1,h2,h3,h4,p{margin-top:0}h1,h2,h3,h4{line-height:1.35}h2{font-size:32px;letter-spacing:-.7px;margin-bottom:12px}h3{font-size:21px;margin:28px 0 12px}h4{font-size:17px;margin:0 0 7px}p{margin-bottom:14px}strong{font-weight:650}code{font-family:"SFMono-Regular",Consolas,monospace;font-size:.88em;overflow-wrap:anywhere}p code,li code,td code{padding:2px 5px;background:var(--soft);border-radius:3px}ul,ol{padding-left:24px;margin:10px 0 18px}li+li{margin-top:7px}.skip{position:fixed;left:12px;top:-70px;z-index:100;background:#fff;padding:10px}.skip:focus{top:12px}.layout{max-width:1480px;margin:auto;display:grid;grid-template-columns:262px minmax(0,1fr)}.sidebar{height:100vh;position:sticky;top:0;border-right:1px solid var(--line);padding:38px 24px 24px;display:flex;flex-direction:column;overflow:auto}.brand{font-size:14px;letter-spacing:1.8px;font-weight:750;color:var(--red);border-left:4px solid var(--red);padding-left:12px;line-height:1.5}.sidebar small{color:var(--muted);display:block;margin:8px 0 32px 16px}.nav-label,.eyebrow{text-transform:uppercase;font-size:12px;letter-spacing:2px;font-weight:700;color:var(--muted)}nav{display:grid;gap:8px;margin:14px 0 25px}nav a{text-decoration:none;color:var(--ink);padding:12px 10px;border-radius:6px;display:flex;align-items:center;gap:12px;font-size:14px;line-height:1.5}nav a:hover,nav a.active{background:var(--blush);color:var(--red)}nav b{font-family:Georgia,serif;font-size:22px;font-weight:400;color:var(--red);min-width:26px}.side-bottom{margin-top:auto;padding-top:24px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}.progress-track{height:4px;background:#eee;margin:12px 0}.progress-track span{display:block;background:var(--red);height:100%;width:0;transition:width .2s}.side-bottom button{width:100%;margin-top:12px}.content{min-width:0;padding:0 64px 44px}.hero{padding:58px 0 36px;border-bottom:1px solid var(--line);position:relative}.hero:before{content:"";display:block;width:64px;height:7px;background:var(--red);margin-bottom:25px}.hero .eyebrow{color:var(--red);margin-bottom:14px}.hero h1{font-size:clamp(34px,4vw,54px);letter-spacing:-1.7px;line-height:1.2;margin:0 0 22px;font-weight:750}.hero h1 span{color:var(--red)}.lead{font-size:18px;color:#555;max-width:720px}.hero-meta{display:flex;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:22px}.hero-meta span{border-left:2px solid var(--line);padding-left:12px}.route{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:30px 0 0}.route a{text-decoration:none;color:var(--ink);border-top:2px solid var(--red);padding-top:10px;font-size:13px;font-weight:600}.route b{display:block;font-weight:400;font-size:12px;color:var(--red);margin-bottom:4px}.intro{padding:30px 0 34px;border-bottom:1px solid var(--line)}.roles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.roles div{border-left:2px solid var(--line);padding-left:14px}.roles b{display:block;color:var(--red);font-size:14px}.roles p{margin:5px 0 0;color:var(--muted);font-size:13px}.note{padding:16px 20px;border-left:3px solid var(--red);background:var(--blush);font-size:14px;margin:22px 0}.note p:last-child{margin-bottom:0}.note.soft{background:var(--soft);border-color:#999}.stage{padding:46px 0 42px;border-bottom:1px solid var(--line);scroll-margin-top:24px}.stage-head{display:flex;gap:20px;align-items:flex-start;margin-bottom:24px}.stage-no{font-family:Georgia,serif;color:var(--red);font-size:59px;line-height:1.03;min-width:72px}.stage-head .eyebrow{margin-bottom:7px}.stage-head p{color:var(--muted);margin:0}.meta-row{display:flex;gap:8px 22px;flex-wrap:wrap;font-size:13px;margin:16px 0 26px;color:var(--muted)}.meta-row strong{color:var(--ink)}.tool-config{display:flex;align-items:center;gap:14px;padding:16px 20px;background:var(--soft);flex-wrap:wrap}.tool-config label{font-weight:650;font-size:14px}.tool-config select{background:#fff;border:1px solid #ccc;padding:8px 34px 8px 12px;border-radius:5px}.tool-hint{font-size:13px;color:var(--muted)}.steps{list-style:none;counter-reset:steps;padding:0;margin:24px 0}.steps>li{counter-increment:steps;position:relative;padding:0 0 22px 43px;margin:0}.steps>li:last-child{padding-bottom:0}.steps>li:before{content:counter(steps);position:absolute;left:0;top:1px;width:26px;height:26px;display:grid;place-items:center;background:var(--red);color:white;border-radius:50%;font-size:13px;font-weight:700;line-height:1}.steps>li>p{margin:6px 0 0;color:#555}.steps>li>ul{font-size:14px;color:#555}.prompt{margin:18px 0 24px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;break-inside:avoid}.prompt-head{display:flex;align-items:center;justify-content:space-between;gap:14px;background:var(--soft);padding:11px 16px;font-size:13px;font-weight:650;border-bottom:1px solid var(--line)}.prompt-head button{font-size:12px;padding:6px 11px;white-space:nowrap}.prompt pre{margin:0;padding:20px 22px;font-size:14px;font-family:inherit;line-height:1.85;white-space:pre-wrap;overflow-wrap:anywhere;background:#fff}.prompt .hint{font-size:12px;color:var(--muted);padding:9px 20px;border-top:1px solid var(--line);margin:0}.prefix{color:var(--red);font-weight:700}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:26px}.example{background:var(--soft);padding:23px 25px;margin:20px 0;border-radius:var(--radius);font-size:14px}.example .label{color:var(--red);font-size:12px;font-weight:750;letter-spacing:1px;display:block;margin-bottom:10px}.example p:last-child{margin-bottom:0}.example ul:last-child{margin-bottom:0}.example dl{margin:0}.example dt{font-weight:700;margin:12px 0 3px}.example dt:first-child{margin-top:0}.example dd{margin:0;color:#555}.output{border-top:2px solid var(--ink);padding-top:17px;margin-top:25px}.output h3{margin-top:0;font-size:18px}.output p{font-size:14px;color:var(--muted)}.checks{list-style:none;padding:0;font-size:14px}.checks label{display:flex;align-items:baseline;gap:10px;cursor:pointer}.checks input{accent-color:var(--red);width:16px;height:16px;flex-shrink:0;position:relative;top:2px}.handoff{color:var(--red);font-size:14px;font-weight:650;margin:20px 0 0}.table-wrap{overflow-x:auto;margin:18px 0 22px;border:1px solid var(--line);border-radius:7px}table{border-collapse:collapse;width:100%;font-size:14px;text-align:left}th{font-weight:650;background:var(--soft);color:#444}th,td{padding:13px 16px;border-bottom:1px solid var(--line);vertical-align:top}tbody tr:last-child td{border-bottom:0}.seven{list-style:none;padding:0;counter-reset:lines}.seven li{counter-increment:lines;padding:9px 0 9px 34px;position:relative;border-bottom:1px solid var(--line)}.seven li:before{content:counter(lines,decimal-leading-zero);position:absolute;left:0;color:var(--red);font-size:12px;top:12px}.seven strong{color:var(--red)}details{border-bottom:1px solid var(--line);padding:16px 0;font-size:14px}summary{font-weight:650;cursor:pointer}details p,details ul{margin-top:14px;color:#555}details .prompt{margin-bottom:8px}.mvp .stage-no{color:var(--teal)}.mvp .eyebrow{color:var(--teal)}.mvp .example{background:#f0f5f3;color:var(--navy)}.mvp .example .label{color:#286564}.mvp .note{background:#f0f5f3;border-color:var(--teal);color:var(--navy)}.mvp .steps>li:before{background:var(--teal)}.mvp .output{border-color:var(--teal)}.closing{padding:38px 0 18px}.closing h2{font-size:27px}.checklist-summary{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 25px;font-size:14px}.checklist-summary li{border-bottom:1px solid var(--line);padding:12px 0;margin:0}.checklist-summary span{color:var(--red);font-weight:750;margin-right:10px}footer{margin-top:30px;border-top:1px solid var(--line);padding-top:22px;font-size:12px;color:var(--muted)}footer ul{padding-left:18px}footer a{color:var(--muted)}.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 20px;border-radius:7px;font-size:14px;z-index:50;box-shadow:0 4px 24px #0002;max-width:90vw}.toast:empty{display:none}.only-print{display:none}
+@media(min-width:1500px){.layout{border-left:1px solid var(--line);border-right:1px solid var(--line)}}
+@media(max-width:1100px){.layout{grid-template-columns:220px minmax(0,1fr)}.content{padding:0 36px 36px}.sidebar{padding:30px 17px 20px}.roles{grid-template-columns:1fr 1fr}.two-col{gap:18px}.stage-no{font-size:50px;min-width:60px}}
+@media(max-width:760px){html{scroll-padding-top:18px}.layout{display:block}.sidebar{height:auto;position:relative;border-right:0;border-bottom:1px solid var(--line);padding:19px 20px}.sidebar small,.nav-label,.side-bottom{display:none}.brand{font-size:12px}.sidebar nav{display:flex;gap:5px;overflow-x:auto;margin:15px 0 0;padding-bottom:4px}.sidebar nav a{flex-shrink:0;font-size:12px;padding:7px 9px;gap:7px}.sidebar nav b{font-size:16px;min-width:18px}.content{padding:0 22px 28px}.hero{padding:32px 0}.hero h1{font-size:37px;letter-spacing:-1.2px}.hero .lead{font-size:16px}.hero-meta{gap:10px;font-size:12px}.route{grid-template-columns:repeat(3,1fr);gap:14px 10px;margin-top:24px}.route a{font-size:11px}.roles{gap:16px 12px}.stage{padding:34px 0}.stage-head{gap:14px}.stage-no{font-size:44px;min-width:48px}.stage h2{font-size:27px}.stage-head p{font-size:14px}.meta-row{gap:6px 15px}.two-col{grid-template-columns:1fr;gap:0}.prompt pre{padding:16px;font-size:13px}.prompt-head{padding:10px 12px}.example{padding:18px}.note{padding:14px 16px}.table-wrap{font-size:13px}th,td{padding:11px 12px}.checklist-summary{grid-template-columns:1fr}.steps>li{padding-left:37px}.tool-config{padding:14px}.tool-hint{width:100%}h3{font-size:19px}.toast{font-size:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media print{@page{size:A4;margin:16mm}body{font-size:10pt;line-height:1.6}.layout{display:block;max-width:none}.sidebar,.route,.tool-config,.copy-btn,.toast,.skip,.no-print{display:none!important}.content{padding:0}.hero{padding:0 0 18px}.hero h1{font-size:30pt}.hero:before{margin-bottom:15px}.lead{font-size:12pt}.hero-meta{font-size:9pt}.intro{padding:18px 0}.roles{grid-template-columns:repeat(4,1fr)}.stage{padding:24px 0;break-before:auto}.stage-head{break-inside:avoid}#install{break-before:page}.stage-no{font-size:36pt}.stage h2{font-size:23pt}.stage-head{margin-bottom:14px}h3{font-size:14pt;break-after:avoid}.stage-head,.output h3,.prompt-head{break-after:avoid}.prompt pre{font-size:10pt;padding:14px}.prompt{break-inside:avoid}.prompt .hint{font-size:9pt}.example,.note,.output,.seven{break-inside:avoid}.table-wrap{overflow:visible}table,.checks,.output p,.meta-row,.example,.note{font-size:10pt}.two-col{gap:18px}.only-print{display:block}.closing{break-before:auto}a{color:inherit}.checklist-summary{font-size:10pt}footer{font-size:8pt}button{display:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+#creator-name {
+  margin: 1rem 0 0;
+  padding: .65rem 1rem;
+  background: var(--blush);
+  border-radius: var(--radius);
+  color: var(--ink);
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+#creator-name a { color: inherit; }
 </style>
 </head>
 <body>
 <a class="skip" href="#main">跳到指南正文</a>
-<header class="topbar"><div class="brand"><span>WeAgile</span> / PO 練習手冊</div><div class="topnote">AI 協作 · 入門練習</div><button type="button" id="print">列印 / 存為 PDF</button></header>
 <div class="layout">
-<aside class="sidebar" aria-label="練習導航">
-<p class="eyebrow">練習順序</p>
-<nav>
-<a href="#install" class="active"><span class="navnum">01</span><span>安裝 Skill</span></a>
-<a href="#define"><span class="navnum">02</span><span>定義問題</span></a>
-<a href="#explore"><span class="navnum">03</span><span>問題探索</span></a>
-<a href="#vision"><span class="navnum">04</span><span>願景與價值主張</span></a>
-<a href="#mvp"><span class="navnum">05</span><span>MVP</span></a>
-</nav>
-<div class="progress-caption"><span>練習進度</span><span id="progress-text">0 / 5</span></div><progress id="progress" max="5" value="0" aria-label="練習完成進度"></progress>
-<p class="side-help">每完成一步，勾選「已完成」。<br>瀏覽器允許時，自動儲存進度。</p>
+<aside class="sidebar" aria-label="學習導航">
+  <div class="brand">AI × PRODUCT OWNER<br>SKILL 實作指南</div>
+  <small>入門練習 · 學員操作手冊</small>
+  <div class="nav-label">學習順序 / 11 個階段</div>
+  <nav aria-label="階段目錄">
+    <a href="#install" class="active"><b>01</b>安裝全部 Skill</a>
+    <a href="#define"><b>02</b>定義問題</a>
+    <a href="#explore"><b>03</b>問題探索</a>
+    <a href="#sync"><b>04</b>同步產品脈絡</a>
+    <a href="#segments"><b>05</b>市場客群</a>
+    <a href="#vision"><b>06</b>願景與價值主張</a>
+    <a href="#goals"><b>07</b>產品目標</a>
+    <a href="#refinement"><b>08</b>需求釐清</a>
+    <a href="#split"><b>09</b>需求拆解</a>
+    <a href="#pbi"><b>10</b>撰寫待辦項目</a>
+    <a href="#acceptance"><b>11</b>驗收標準</a>
+  </nav>
+  <div class="side-bottom">
+    <strong id="progress-label" aria-live="polite">完成檢查 0 / 33</strong>
+    <div class="progress-track" aria-hidden="true"><span id="progress-fill"></span></div>
+    你可以勾選已完成的項目。進度會儲存在這個瀏覽器，方便下次繼續。<br>每完成一階段，再進入下一階段。
+    <button id="print-btn" type="button">列印 / 另存為 PDF</button>
+  </div>
 </aside>
-<main id="main">
-<div class="hero">
-<p class="eyebrow">AI × PRODUCT OWNER</p>
-<h1>和 AI 一起，<br><span>把產品想法說清楚</span></h1>
-<p class="lead">選一個你熟悉的產品或服務，依序完成五步練習。每一步的結果，都會成為下一步的輸入。</p>
-<div class="hero-meta"><span class="tag">5 個步驟</span><span class="tag">3 個 Skill</span><span class="tag">提示詞可直接複製</span><span class="tag">沿用同一個產品案例</span></div>
-</div>
-<section class="collab" aria-labelledby="collab-title">
-<h3 id="collab-title">協作方式：從人的觀察出發，由人作出判斷</h3>
-<div class="flow"><div><b>01 初步洞察</b><span>你提供觀察、問題與想法</span></div><div><b>02 拓展思路</b><span>AI 幫你補充角度與提問</span></div><div><b>03 共同迭代</b><span>你補充資訊，和 AI 一起修正</span></div><div><b>04 專業判斷</b><span>你決定採用什麼、驗證什麼</span></div></div>
-<p class="small" style="margin:14px 0 0">使用方法：複製提示詞 → 把「［ ］」換成自己的內容 → 傳送給 AI → 回答追問 → 檢查並儲存結果。建議在同一工作資料夾、同一對話中完成。</p>
+<main class="content" id="main">
+<header class="hero">
+  <p class="eyebrow">WORKSHOP GUIDE / AI 協作練習</p>
+  <h1>讓 AI 參與思考，<br><span>由 PO 做出判斷。</span></h1>
+  <p class="lead">安裝全套 Skill，帶著同一個產品問題完成九項協作練習，最後為一則產品待辦項目寫出可驗證的驗收標準。</p>
+  <div class="hero-meta"><span>適合：首次使用 Skill 的產品負責人</span><span>工具：Codex / Claude Code 本機環境</span><span>練習案例：你自己的產品，或授信工作平台案例</span></div>
+  <div class="route" aria-label="練習路線">
+    <a href="#install"><b>01</b>安裝全部 Skill</a>
+    <a href="#define"><b>02</b>定義問題</a>
+    <a href="#explore"><b>03</b>問題探索</a>
+    <a href="#sync"><b>04</b>同步產品脈絡</a>
+    <a href="#segments"><b>05</b>市場客群</a>
+    <a href="#vision"><b>06</b>願景與價值主張</a>
+    <a href="#goals"><b>07</b>產品目標</a>
+    <a href="#refinement"><b>08</b>需求釐清</a>
+    <a href="#split"><b>09</b>需求拆解</a>
+    <a href="#pbi"><b>10</b>撰寫待辦項目</a>
+    <a href="#acceptance"><b>11</b>驗收標準</a>
+  </div>
+</header>
+<section class="intro" aria-labelledby="collab-title">
+  <h3 id="collab-title" style="margin-top:0">每項練習都遵循同一種協作方式</h3>
+  <div class="roles">
+    <div><b>01 初步洞察</b><p>人提出觀察、問題和初步想法。</p></div>
+    <div><b>02 拓展思路</b><p>AI 從不同角度提問，幫團隊找出還沒想到的問題。</p></div>
+    <div><b>03 共同迭代</b><p>人補充背景，雙方持續討論、修正。</p></div>
+    <div><b>04 專業判斷</b><p>PO 核對證據、決定取捨並確認結果。</p></div>
+  </div>
+  <div class="note"><strong>先選一個案例，全程沿用。</strong>有工作題目就用自己的產品；沒有題目就使用下方授信案例。授信案例中的使用者需求、產品能力和效果都是教學範例，實際專案仍需驗證。每一步保留產出，供下一步使用。</div>
+  <p class="tool-hint">使用方法：按順序閱讀，複製提示詞到 AI 工具的對話框，將【】裡的提示換成你的內容。本頁不會執行提示詞。建議在同一專案、同一段對話內完成；若換對話，請貼上前一步產出。</p>
 </section>
 
-<section class="section" id="install" aria-labelledby="install-title">
-<div class="section-head"><div class="big-num">01</div><div><h2 id="install-title">安裝 Skill</h2><p class="section-sub">目標：讓本機 AI 工具找到並讀取三個練習技能。</p></div></div>
-<div class="cols"><div>
-<h3>按順序操作</h3>
-<ol class="steps"><li><strong>打開本機 AI 工具</strong>準備好 Codex、Claude Code，或其他能操作本機文件並支持 Skill 的 AI 工具。先完成工具安裝和登入。</li><li><strong>選擇練習資料夾</strong>在電腦上新建「AI-PO練習」資料夾，並在 AI 工具中將它打開為目前專案。</li><li><strong>傳送安裝提示詞</strong>複製本節的安裝提示詞。要安裝到其他位置，可使用下方「指定資料夾」版本。</li><li><strong>檢查安裝結果</strong>確認三個 Skill 各自有 <code>SKILL.md</code>，相關資源也已保留。再傳送驗證提示詞。</li></ol>
-<div class="paths"><div><b>Codex 專案技能目錄</b><code>專案/.agents/skills/rpo-problem-discovery/SKILL.md</code></div><div><b>Claude Code 專案技能目錄</b><code>專案/.claude/skills/rpo-problem-discovery/SKILL.md</code></div></div>
-<p class="small">Skill 是一套可重復使用的工作說明。安裝後，AI 會按其中的流程提問和整理結果。僅把文件下載到電腦，還需要確認工具能讀取。</p>
-</div><div>
-<div class="prompt"><div class="prompt-head"><span>安裝到目前工作資料夾</span><button class="copy" data-copy="p-install" type="button">複製提示詞</button></div><pre id="p-install">請檢查這個 GitHub 專案的內容與安裝說明：
+<section class="stage" id="install" aria-labelledby="install-title">
+  <header class="stage-head"><div class="stage-no">01</div><div><p class="eyebrow">準備 / 安裝與驗證</p><h2 id="install-title">安裝儲存庫的全部 Skill</h2><p>目標：讓 AI 工具能找到技能檔，並實際依照各技能的步驟完成練習。</p></div></header>
+  <div class="meta-row"><span><strong>準備</strong> 可操作本機檔案的 AI 工具</span><span><strong>產出</strong> 安裝位置 + 驗證結果</span></div>
+  <p><strong>Skill 是一份可以重複使用的工作指南，</strong>裡面寫明 AI 該問哪些問題、依什麼步驟進行，以及最後要整理出什麼。請安裝儲存庫 skills/ 下所有包含 SKILL.md 的技能資料夾。下表列出本課依序練習的九項技能。</p>
+  <div class="table-wrap"><table><thead><tr><th scope="col">練習</th><th scope="col">Skill 識別名稱</th><th scope="col">幫助你完成</th></tr></thead><tbody>
+  <tr><td>問題探索</td><td><code>rpo-problem-discovery</code></td><td>問題修訂版與待驗證假設</td></tr>
+  <tr><td>同步產品脈絡</td><td><code>rpo-sync-stp</code></td><td>產品脈絡檔與待補欄位</td></tr>
+  <tr><td>市場客群</td><td><code>rpo-market-segments</code></td><td>候選客群與優先服務對象</td></tr>
+  <tr><td>願景與價值主張</td><td><code>rpo-value-proposition</code></td><td>七行價值主張</td></tr>
+  <tr><td>產品目標</td><td><code>rpo-product-goals</code></td><td>可衡量的產品目標</td></tr>
+  <tr><td>需求釐清</td><td><code>rpo-requirement-refinement</code></td><td>需求範圍與待釐清事項</td></tr>
+  <tr><td>需求拆解</td><td><code>rpo-split</code></td><td>可獨立驗收的工作項目</td></tr>
+  <tr><td>撰寫待辦項目</td><td><code>rpo-pbi-template</code></td><td>含需求故事與初版驗收標準的 PBI</td></tr>
+  <tr><td>驗收標準</td><td><code>rpo-acceptance-criteria</code></td><td>可驗證的驗收情境</td></tr>
+  </tbody></table></div>
+  <div class="tool-config"><label for="tool-select">你使用的工具</label><select id="tool-select"><option value="codex">Codex</option><option value="claude">Claude Code</option></select><span class="tool-hint">下方安裝路徑和練習提示詞會同步切換。</span></div>
+  <p class="only-print">本頁列印提示詞對應所選工具。Codex 使用 $技能名；Claude Code 使用 /技能名。</p>
+  <ol class="steps">
+    <li><h4>準備一個練習資料夾</h4><p>在電腦上建立 <code>ai-po-practice</code> 資料夾，放入練習筆記。開啟並登入 Codex 或 Claude Code，再在該工具中選擇或進入這個資料夾作為工作專案。請使用具備本機檔案操作權限的環境。</p></li>
+    <li><h4>複製安裝提示詞</h4><p>下面兩種方式<strong>二選一</strong>。已開啟練習資料夾時用方法 A；要安裝到另一個位置時用方法 B。請把提示詞貼到 AI 工具的對話框。這段文字不用在終端機執行。</p></li>
+  </ol>
+  <div class="prompt"><div class="prompt-head"><span>方法 A · 安裝到目前工作資料夾（推薦）</span><button class="copy-btn" type="button" data-copy="install-current">複製提示詞</button></div><pre id="install-current">請檢查這個 GitHub 專案的內容與安裝說明：
 https://github.com/WeAgileio/rpo-skills/
 若已下載本版教材，請優先使用同一份儲存庫的 skills/ 作為安裝來源。
 
-先確認目前工作資料夾的路徑和我使用的 AI 工具，再將該儲存庫中的全部 Skill 安裝到該工具的專案技能目錄。
+我使用的是 <span data-tool-name>Codex</span>。請先確認目前工作資料夾的完整路徑，再把來源 skills/ 下所有包含 SKILL.md 的技能安裝到該專案的 <span data-skill-path>.agents/skills/</span>。
 
-請保留每個技能的完整目錄與附帶資源，確認 SKILL.md 存在，並檢查目前工具能否讀取。
-完成後列出實際安裝路徑與呼叫方式；遇到問題請說明。</pre></div>
-<details><summary>需要安裝到指定資料夾？</summary><div class="inside"><p>把路徑換成你電腦上實際存在的資料夾，然後傳送。</p><div class="prompt"><div class="prompt-head"><span>指定資料夾版本</span><button class="copy" data-copy="p-path" type="button">複製提示詞</button></div><pre id="p-path">請檢查 https://github.com/WeAgileio/rpo-skills/ 的內容與安裝說明。
+請複製每個技能的完整目錄，保留 SKILL.md 及附帶資源。
+安裝後逐一驗證 SKILL.md 存在且可讀取，列出實際安裝路徑、技能名稱與呼叫方式。
+若已有同名技能、路徑不明確或無法下載，請先說明，請保留原有內容。
+請用繁體中文回覆。</pre><p class="hint">看一下 AI 列出的路徑，確認它指向你建立的練習資料夾。</p></div>
+  <details><summary>方法 B · 我想指定安裝資料夾</summary><div class="prompt"><div class="prompt-head"><span>替換【練習專案的完整路徑】後傳送</span><button class="copy-btn" type="button" data-copy="install-target">複製提示詞</button></div><pre id="install-target">請檢查這個 GitHub 專案的內容與安裝說明：
+https://github.com/WeAgileio/rpo-skills/
 若已下載本版教材，請優先使用同一份儲存庫的 skills/ 作為安裝來源。
-目標工作資料夾：［填入資料夾的完整路徑］
-我使用的工具：［Codex / Claude Code / 其他工具名稱］
 
-請將 rpo-problem-discovery、rpo-value-proposition、rpo-mvp 安裝到這個工作資料夾內、該工具支援的專案技能目錄。
-保留完整目錄與附帶資源，驗證 SKILL.md 存在且工具能夠讀取，並告訴我實際安裝位置與呼叫方式。</pre></div></div></details>
-<div class="prompt" style="margin-top:14px"><div class="prompt-head"><span>安裝後驗證</span><button class="copy" data-copy="p-verify" type="button">複製提示詞</button></div><pre id="p-verify">請檢查目前專案中的 rpo-problem-discovery、rpo-value-proposition、rpo-mvp。
-逐一讀取 SKILL.md，列出實際路徑，並用一句話說明各自的用途。
-無法讀取的技能，請列出名稱和原因。</pre></div>
-</div></div>
-<details><summary>工具找不到 Skill，怎麼辦？</summary><div class="inside"><ol class="checklist"><li>請 AI 確認目前工作資料夾與安裝資料夾一致。</li><li>檢查是否放入該工具支援的技能目錄，並保留每個技能的子資料夾。</li><li>在同一專案中開啟新對話，再傳送驗證提示詞。</li><li>仍無法讀取時，把錯誤資訊交給 AI，要求按儲存庫安裝說明檢查。</li></ol><p style="margin:12px 0 0">本指南用「請使用已安裝的…Skill」呼叫。在 Codex 可輸入 <code>$rpo-problem-discovery</code>，在 Claude Code 可輸入 <code>/rpo-problem-discovery</code>。PPT 中的「Initial Problem Discovery」對應 <code>rpo-problem-discovery</code>；不要把帶空格的標題當作通用命令。</p></div></details>
-<div class="result"><p><strong>完成檢查</strong>三個 Skill 均有實際路徑，AI 能讀取並說明用途。</p><label class="done"><input type="checkbox" data-step="install">安裝已完成</label></div>
+我使用 <span data-tool-name>Codex</span>，練習專案的完整路徑是：【練習專案的完整路徑】。
+請確認路徑，再把來源 skills/ 下所有含 SKILL.md 的技能資料夾完整複製到這個專案的 <span data-skill-path>.agents/skills/</span>。
+保留 SKILL.md 及所有附帶資源，逐一確認檔案都能開啟。
+請列出實際安裝位置與使用方式，並提醒我在該專案中開啟對話。
+如有同名技能、無法存取路徑或下載失敗，請先說明，請保留原有內容。
+請用繁體中文回覆。</pre></div></details>
+  <ol class="steps" style="counter-reset:steps 2">
+    <li><h4>核對路徑，確認工具能找到技能</h4><p>實際結構應類似下面的例子。如果找不到新技能，先在同一個專案開啟新對話。若還是找不到，請重新啟動工具，再核對安裝路徑。僅看到「下載成功」還不夠。</p></li>
+  </ol>
+  <div class="example"><span class="label">部分安裝目錄示意 · 專案級安裝</span><code>ai-po-practice/<br>└─ <span data-skill-path>.agents/skills/</span><br>　 ├─ rpo-problem-discovery/SKILL.md<br>　 ├─ rpo-value-proposition/SKILL.md<br>　 └─ rpo-mvp/SKILL.md</code></div>
+  <div class="prompt"><div class="prompt-head"><span>驗證提示詞 · 安裝完成後傳送</span><button class="copy-btn" type="button" data-copy="verify">複製提示詞</button></div><pre id="verify">請以來源 skills/ 下所有含 SKILL.md 的目錄為清單，逐一比對目前專案，列出已安裝及缺漏的技能。
+分別告訴我：實際檔案路徑、SKILL.md 中的 name、你是否能讀取並使用它、正確的呼叫方式。
+請分別確認兩件事：檔案是否存在，以及目前的對話能否使用這個 Skill。</pre></div>
+  <p class="tool-hint">呼叫速查：Codex 可使用 <code>$rpo-problem-discovery</code>（CLI / IDE 也可從 <code>/skills</code> 選擇）；Claude Code 使用 <code>/rpo-problem-discovery</code>。如目前介面提供技能選擇器，可直接選擇同名技能。教材中的 「Initial Problem Discovery」 是顯示名稱，本指南統一採用檔案中的準確識別名稱。<a href="https://developers.openai.com/codex/skills/" target="_blank" rel="noopener noreferrer">Codex 文件</a> · <a href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener noreferrer">Claude Code 文件</a></p>
+  <details><summary>安裝或呼叫沒有成功，怎麼辦？</summary><ul><li><strong>無法存取 GitHub：</strong>在瀏覽器開啟教材儲存庫，使用 Code → Download ZIP（如可用），解壓縮後，將 skills/ 下的每個技能資料夾完整複製到所選工具的技能目錄，再執行驗證提示詞。下載本身不等於完成安裝。</li><li><strong>提示找不到 Skill：</strong>確認開啟的是安裝時的專案，路徑沒有多套一層目錄，且檔名是 <code>SKILL.md</code>。</li><li><strong>只有網頁聊天、無法操作本機檔案：</strong>請先切換到本課要求的本機工具環境，或請課程講師協助準備。</li><li><strong>AI 直接給答案，未使用技能：</strong>明確傳送「請使用已安裝的【技能識別名稱】，說明你使用的技能及來源，再開始」。</li></ul></details>
+  <div class="output"><h3>完成檢查</h3><ul class="checks"><li><label><input type="checkbox">全部 Skill 的完整目錄已安裝到練習專案。</label></li><li><label><input type="checkbox">AI 已逐一確認 SKILL.md 的位置和可讀取狀態。</label></li><li><label><input type="checkbox">已確認目前對話的可用技能與呼叫方式；第 03 階段將實際呼叫驗證。</label></li></ul></div>
+  <p class="handoff">下一步：先寫下你自己的問題觀察。</p>
 </section>
 
-<section class="section" id="define" aria-labelledby="define-title">
-<div class="section-head"><div class="big-num">02</div><div><h2 id="define-title">定義問題</h2><p class="section-sub">目標：先由團隊寫出具體問題與現有替代方案。討論 8 分鐘。</p></div></div>
-<div class="cols"><div><h3>按順序操作</h3>
-<ol class="steps"><li><strong>選一個產品或服務</strong>確定誰在什麼情境下使用它，先選團隊熟悉的對象。</li><li><strong>用簡短文字寫問題</strong>寫出遇到的困難與影響。例如「同事反復追問進度」，而非「缺一個看板」。</li><li><strong>列出現有替代方案</strong>一起頭腦風暴，盡量列全目前使用的系統、表格、郵件、電話或人工做法。</li><li><strong>儲存並分享初稿</strong>填好問題記錄表，保留團隊原話。暫時不確定的內容標為「假設」，下一步交給 AI 探索。</li></ol>
-<div class="hint">這一步先由你和團隊討論，不需要呼叫 Skill。</div>
-</div><div>
-<div class="prompt"><div class="prompt-head"><span>問題記錄表 · 複製到筆記中填寫</span><button class="copy" data-copy="p-define" type="button">複製記錄表</button></div><pre id="p-define">產品或服務：［名稱］
-目標使用者：［誰］
-使用情境：［什麼時候、要完成什麼事］
-
-問題（Problem）：
-［遇到什麼困難，造成什麼影響］
-
-現有替代方案（Existing Alternatives）：
-［現在用什麼工具、流程或人工做法處理］
-
-已知依據：［團隊觀察、經驗或已有資料］
-尚未確認：［目前只是猜測的部分］</pre></div>
-<div class="example"><span class="label">授信系統示例 · 練習情境，待驗證</span><pre>目標使用者：分行與授信中心的業務、徵信及審查人員。
-問題：進度不透明，反復錄入和查詢，跨部門補材料慢。
-現有替代方案：結合現有授信系統、Excel、郵件和電話跟進。</pre></div>
-</div></div>
-<div class="result"><p><strong>本步產出</strong>一份問題初稿與現有替代方案清單，團隊能簡短說明。</p><label class="done"><input type="checkbox" data-step="define">定義已完成</label></div>
+<section class="stage" id="define" aria-labelledby="define-title">
+  <header class="stage-head"><div class="stage-no">02</div><div><p class="eyebrow">練習一 / 人的初步洞察</p><h2 id="define-title">定義問題：你想解決什麼？</h2><p>目標：用簡短文字說清楚問題，並列出現有替代方案。</p></div></header>
+  <div class="meta-row"><span><strong>方式</strong> 團隊討論，個人也可完成</span><span><strong>時間</strong> 8 分鐘（原教材）</span><span><strong>產出</strong> 問題初稿</span></div>
+  <p>這一步先由你和團隊一起想。以使用者實際遇到的困難為起點，記錄已知情況；不確定的內容直接標記為假設。</p>
+  <ol class="steps">
+    <li><h4>選定產品與使用者（第 1–2 分鐘）</h4><p>寫下產品或服務名稱、使用者是誰、問題發生在哪個工作情境。若涉及多個角色，先選出一個優先服務對象。</p></li>
+    <li><h4>用一兩句話陳述問題（第 3–4 分鐘）</h4><p>說明「發生了什麼困難，造成什麼影響」。例如「同事需要反覆打電話詢問申請進度」，比「缺少一個 AI 看板」更適合作為問題起點。</p></li>
+    <li><h4>列出現有替代方案（第 5–6 分鐘）</h4><p>想想看，使用者現在怎麼把這件事做完？除了其他產品，他們也可能用 Excel、寄信、打電話、靠人工處理，或先擱著。把案例裡實際出現的做法列出來。</p></li>
+    <li><h4>核對並準備分享（第 7–8 分鐘）</h4><p>請另一位成員用自己的話說一次，看看大家理解的問題是否相同。保留一個問題初稿，標出不確定的觀察，準備向團隊分享。</p></li>
+  </ol>
+  <div class="prompt"><div class="prompt-head"><span>填寫範本 · 先寫在自己的練習筆記中</span><button class="copy-btn" type="button" data-copy="problem-template">複製範本</button></div><pre id="problem-template">產品或服務：【名稱】
+優先使用者：【誰】
+工作情境：【什麼時候、正在做什麼】
+問題（Problem）：【具體困難與影響，1–3 項】
+現有替代方案（Existing Alternatives）：【現在使用的工具、流程或人工做法】
+依據：【親身觀察、已有資料，或目前的判斷】
+尚不確定：【待驗證的假設】</pre></div>
+  <div class="example"><span class="label">授信案例 · 問題初稿範例</span><dl><dt>產品與使用者</dt><dd>企業授信工作平台；暫以需要追蹤申請進度的分行業務人員為優先對象。</dd><dt>問題</dt><dd>業務人員看不到授信申請進度，得重複輸入資料、反覆查詢。需要其他部門補件時，也常要等。</dd><dt>現有替代方案</dt><dd>結合現有授信系統、Excel、電子郵件和電話追蹤進度。</dd><dt>待驗證</dt><dd>哪類人員最受影響？「進度不透明」具體發生在哪裡？業務得反覆查詢、跨部門補件又慢，這兩件事的原因相同嗎？</dd></dl></div>
+  <div class="output"><h3>完成檢查</h3><ul class="checks"><li><label><input type="checkbox">團隊能用簡短文字說清使用者的困難與影響。</label></li><li><label><input type="checkbox">已共同討論並列出目前知道的現有替代方案。</label></li><li><label><input type="checkbox">已標記假設，且能向其他成員分享問題初稿。</label></li></ul></div>
+  <p class="handoff">帶到下一步：問題初稿 + 現有替代方案 + 不確定事項。</p>
 </section>
 
-<section class="section" id="explore" aria-labelledby="explore-title">
-<div class="section-head"><div class="big-num">03</div><div><p class="skill-label">SKILL / rpo-problem-discovery</p><h2 id="explore-title">問題探索</h2><p class="section-sub">目標：找出遺漏的問題，分清已知資訊與待驗證假設。</p></div></div>
-<div class="cols"><div><h3>按順序操作</h3>
-<ol class="steps"><li><strong>貼入上一步的記錄</strong>打開已安裝 Skill 的專案，複製本節提示詞，貼入問題記錄。</li><li><strong>回答 AI 的追問</strong>根據團隊觀察或目前判斷回答。不知道時直接說「目前不確定，請標為假設」。</li><li><strong>核對摘要</strong>檢查使用者、情境、問題和現有做法。有誤就修正，正確再請 AI 整理初稿。</li><li><strong>由團隊決定保留什麼</strong>刪除不符合實際的推測，儲存問題、現有替代方案與待驗證事項。</li></ol>
-<div class="hint">AI 提出的新角度是探索線索。沒有依據的內容，繼續保留「待驗證」標記。</div>
-</div><div>
-<div class="prompt"><div class="prompt-head"><span>問題探索提示詞</span><button class="copy" data-copy="p-explore" type="button">複製提示詞</button></div><pre id="p-explore">請使用已安裝的 rpo-problem-discovery Skill，幫我檢查還有哪些問題沒考慮到。
+<section class="stage" id="explore" aria-labelledby="explore-title">
+  <header class="stage-head"><div class="stage-no">03</div><div><p class="eyebrow">練習二 / INITIAL PROBLEM DISCOVERY</p><h2 id="explore-title">問題探索：檢查遺漏與假設</h2><p>目標：與 AI 一起把問題初稿整理成清晰、可繼續討論的版本。</p></div></header>
+  <div class="meta-row"><span><strong>Skill</strong> rpo-problem-discovery</span><span><strong>輸入</strong> 練習一的初稿</span><span><strong>產出</strong> 問題與替代方案修訂版</span></div>
+  <ol class="steps">
+    <li><h4>開啟已安裝 Skill 的練習專案</h4><p>在同一對話中繼續。若是新對話，準備貼上練習一的全部初稿。</p></li>
+    <li><h4>傳送提示詞，並附上初稿</h4><p>先讓 AI 說明本次使用的 Skill。如果找不到技能，回到第 01 階段檢查，確認工具已經找到這個技能，再繼續練習。</p></li>
+    <li><h4>依序回答 AI 的問題</h4><p>每次根據自己的觀察回答；不知道時可說「目前沒有資料，請列為待驗證假設」。AI 可能會問誰最受影響、具體困難是什麼、目前如何處理。</p></li>
+    <li><h4>確認摘要，再檢查修訂結果</h4><p>閱讀 AI 對使用者、情境、問題和現有做法的摘要，明確回答「確認」或指出要修正的部分。收到結果後，刪去沒有依據的斷言，列出還需要確認的問題。</p></li>
+  </ol>
+  <div class="prompt"><div class="prompt-head"><span>在 AI 對話框傳送 · 替換【問題初稿】</span><button class="copy-btn" type="button" data-copy="explore-prompt">複製提示詞</button></div><pre id="explore-prompt"><span class="prefix" data-skill="rpo-problem-discovery">$rpo-problem-discovery</span>
+請幫我檢查以下產品問題還有哪些遺漏，並整理「問題（Problem）」和「現有替代方案（Existing Alternatives）」。
 
-以下是團隊的問題初稿：
-［貼入上一步的問題記錄］
+【貼上練習一的問題初稿，包含產品、使用者、情境、問題、現有做法與依據】
 
-請先聚焦問題與現有替代方案。需要補充資訊時，每次問一個關鍵問題。
-請區分已知資訊、推論與待驗證假設，不編造客戶回饋或數字。
-和我核對摘要後，用繁體中文整理：
-1. 問題（Problem）
-2. 現有替代方案（Existing Alternatives）
-3. 關鍵假設與待驗證事項</pre></div>
-<div class="prompt"><div class="prompt-head"><span>AI 理解有誤時，繼續追問</span><button class="copy" data-copy="p-correct" type="button">複製提示詞</button></div><pre id="p-correct">請修正：［指出理解有誤的地方］。
-我能確認的是：［已有觀察或依據］。
-目前仍不確定的是：［未知事項］。
-請據此更新問題與現有替代方案，並保留待驗證標記。</pre></div>
-</div></div>
-<div class="result"><p><strong>本步產出</strong>團隊確認的問題與現有做法，以及需要向誰驗證哪些假設。</p><label class="done"><input type="checkbox" data-step="explore">探索已完成</label></div>
+本次先做初始產品定位，請先說明你使用的 Skill，再按其流程探索。
+每次只問一個必要問題。我不清楚的部分請標為假設，不要當成使用者證據。
+請先摘要說明你對問題的理解，等我確認後，再整理成下一個練習要用的版本。
+請使用繁體中文，並保留關鍵假設、待驗證事項及需要向誰確認。</pre></div>
+  <div class="two-col">
+    <div class="example"><span class="label">如何回答 AI · 範例</span><p><strong>AI：</strong>你們想優先幫助哪一類使用者？</p><p><strong>你：</strong>先聚焦分行業務人員。他們需要追蹤授信申請進度，這是我們的初步判斷，尚未訪談驗證。請先按這個範圍繼續。</p></div>
+    <div class="example"><span class="label">修訂結果 · 教學範例</span><p><strong>問題：</strong>追蹤授信申請時，進度資訊分散，業務人員得反覆查詢或找人確認，才知道案件進度和還缺哪些文件。</p><p><strong>現有做法：</strong>現有授信系統、Excel、電子郵件和電話一起追蹤進度。<br><strong>待驗證：</strong>資訊是否確實分散？追問造成多大負擔？</p></div>
+  </div>
+  <div class="note soft"><strong>PO 的判斷重點：</strong>AI 新增的內容是事實、推論，還是假設？問題是否仍以使用者的困難為中心？如果 AI 一開始就列出一長串功能，你可以說：「先幫我釐清使用者遇到什麼困難、現在怎麼處理。解法等一下再談。」</div>
+  <div class="output"><h3>完成檢查</h3><ul class="checks"><li><label><input type="checkbox">已實際呼叫 rpo-problem-discovery，並確認 AI 對問題的理解。</label></li><li><label><input type="checkbox">已有簡潔的問題與現有替代方案修訂版。</label></li><li><label><input type="checkbox">已區分已知資訊與假設，記錄後續需要驗證的內容。</label></li></ul></div>
+  <p class="handoff">帶到下一步：確認後的目標使用者、問題、替代方案與關鍵假設。</p>
 </section>
 
-<section class="section" id="vision" aria-labelledby="vision-title">
-<div class="section-head"><div class="big-num">04</div><div><p class="skill-label">SKILL / rpo-value-proposition</p><h2 id="vision-title">願景與價值主張</h2><p class="section-sub">目標：說清楚為誰、解決什麼問題，以及與現有做法的差異。</p></div></div>
-<div class="cols"><div><h3>按順序操作</h3>
-<ol class="steps"><li><strong>先寫七行初稿</strong>根據問題探索結果，填寫本節的七行模板。聚焦一個主要客群。</li><li><strong>讓 Skill 檢查並優化</strong>傳送下方提示詞，附上問題探索結果與七行初稿。</li><li><strong>核對價值與差異</strong>回答追問並確認摘要。檢查產品能力、比較對象和差異有沒有依據。</li><li><strong>讀給組員聽</strong>確認別人能用一兩句話復述。儲存七行版本，並保留待驗證事項。</li></ol>
-<div class="example"><span class="label">授信協作平台 · 願景草案，能力與效果待驗證</span><pre>對於業務量大、跨部門交接頻繁的分行與授信中心人員，
-他們需要掌握授信進度和待補材料，減少錄入、查詢與催件時間，
-企業授信工作平台
-是一種整合進度、材料與操作流程的協作平台，
-能夠幫助同事掌握業務狀態、改善交接並及早發現流程瓶頸，
-不同於現有授信系統、Excel、郵件和電話分頭跟進的做法，
-我們的產品擬用看板集中展示進度和待補材料，並逐步實現資料自動填充與審核校驗，讓同事有更多時間審查業務。</pre></div>
-</div><div>
-<div class="prompt"><div class="prompt-head"><span>七行模板 · 先填一版</span><button class="copy" data-copy="p-seven" type="button">複製模板</button></div><pre id="p-seven">對於［目標客戶］，
-他們［有某項困擾、需求或期待］，
-［產品或服務名稱］
-是一種［概括描述］，
-能夠［解決關鍵問題的能力］，
-不同於［替代產品、服務或現有做法］，
-我們的產品［關鍵功能、必要配套與差異］。</pre></div>
-<div class="prompt"><div class="prompt-head"><span>價值主張提示詞</span><button class="copy" data-copy="p-value" type="button">複製提示詞</button></div><pre id="p-value">請使用已安裝的 rpo-value-proposition Skill，優化以下願景與價值主張。
-
-問題探索結果：
-［貼入確認後的問題、現有替代方案與關鍵假設］
-
-七行初稿：
-［貼入填好的七行模板］
-
-請先核對目標客戶、需求、產品能力、替代方案與主要差異，需要時向我提問。
-確認後，用繁體中文輸出簡潔的七行版本，並列出必要的假設和待驗證事項。不要把計劃中的能力或預期效果寫成已實現的事實。</pre></div>
-<p class="small">七行模板沿用教材，並參考 Geoffrey Moore 的定位方法。願景可以描述未來方向，下一步再決定 MVP 先驗證哪部分價值。</p>
-</div></div>
-<div class="result"><p><strong>本步產出</strong>七行願景與價值主張，清楚說明客群、需求、產品與差異。</p><label class="done"><input type="checkbox" data-step="vision">價值主張已完成</label></div>
+<section class="stage" id="sync" aria-labelledby="sync-title">
+  <header class="stage-head"><div class="stage-no">04</div><div><p class="eyebrow">練習三 / rpo-sync-stp</p><h2 id="sync-title">同步產品脈絡</h2></div></header>
+  <div class="meta-row"><span><strong>Skill</strong> rpo-sync-stp</span><span><strong>輸入</strong> 目前對話與既有產品脈絡</span><span><strong>產出</strong> 產品脈絡檔與待補欄位</span></div>
+  <ol class="steps">
+    <li><h4>先寫下團隊的觀察</h4><p>列出對話中已形成的客群、價值主張與產品目標。若剛做完問題探索，這三項可能都還沒有產出。</p></li>
+    <li><h4>帶著初稿與 AI 討論</h4><p>在同一個對話傳送下方提示詞，根據案例回答 AI 的問題。</p></li>
+    <li><h4>由 PO 確認結果</h4><p>逐項核對檔案與對話來源，確認問題探索中的推測仍保留為假設。</p></li>
+  </ol>
+  <div class="prompt"><div class="prompt-head"><span>在 AI 對話框傳送</span><button class="copy-btn" type="button" data-copy="sync-prompt">複製提示詞</button></div><pre id="sync-prompt"><span class="prefix" data-skill="rpo-sync-stp">$rpo-sync-stp</span>
+請根據目前對話同步 RPO-CONTEXT.md。先讀取既有內容，保留有效資訊，缺少的欄位標示「尚未提供」。請列出這次更新與仍待補充的項目。</pre></div>
+  <div class="example"><span class="label">授信案例 · 教學範例</span><p>若只討論過「業務人員反覆追問進度」，就先保留這項觀察，市場客群可標示「尚未提供」。</p></div>
+  <div class="output"><h3>完成檢查</h3><ul class="checks"><li><label><input type="checkbox">已整理目前對話與既有產品脈絡。</label></li><li><label><input type="checkbox">已核對產品脈絡檔與待補欄位。</label></li><li><label><input type="checkbox">已記錄 PO 的判斷與待確認事項。</label></li></ul></div>
 </section>
 
-<section class="section mvp" id="mvp" aria-labelledby="mvp-title">
-<div class="section-head"><div class="big-num">05</div><div><p class="skill-label">SKILL / rpo-mvp</p><h2 id="mvp-title">MVP 設計與規劃</h2><p class="section-sub">目標：用最少投入測試關鍵假設，讓早期使用者體驗核心價值。</p></div></div>
-<div class="cols"><div><h3>按順序操作</h3>
-<ol class="steps"><li><strong>選定最先解決的問題</strong>從前面的結果中，挑出一個優先問題與一個關鍵假設，說明使用者要完成什麼任務。</li><li><strong>請 AI 比較做法並縮小範圍</strong>附上價值主張、時間、人力與工具限制，傳送本節提示詞。</li><li><strong>確定第一版做什麼</strong>檢查是否能用人工或現有工具試點。寫清核心流程、本次範圍與暫不做的功能。</li><li><strong>先定標準，再準備試點</strong>約定對象、期間、負責人、目前基準與成功標準。試點後據結果決定繼續、調整或停止。</li></ol>
-<div class="hint">MVP = 最小可行產品。核心範圍要足以測試關鍵假設；共享表格和人工服務也可以支持試點。</div>
-<div class="example"><span class="label">授信進度示例 · 假設情境，並非已驗證成果</span><pre>問題：同事反復追問申請進度。
-假設：能自行查詢狀態，有助減少追問。
-做法：一個部門用共享表格，由專人更新狀態。
-本次範圍：查詢申請狀態。
-暫不做：自動填充、審核校驗、跨系統整合。
-驗證：比較試點前後每件申請的追問次數，並確認同事能否順利找到狀態。
-開始前補齊：試點期間、改進目標、負責人和資料更新規則。</pre></div>
-</div><div>
-<div class="prompt"><div class="prompt-head"><span>MVP 提示詞</span><button class="copy" data-copy="p-mvp" type="button">複製提示詞</button></div><pre id="p-mvp">請使用已安裝的 rpo-mvp Skill，根據以下情況，幫我確定第一版 MVP 的具體範圍。請用繁體中文回答。
-
-目標使用者：［誰先試用］
-優先問題：［這次先解決什麼］
-價值主張：［貼入上一步結果］
-關鍵假設：［這次最需要驗證什麼］
-現有做法與工具：［目前如何處理］
-時間與人力限制：［可投入的資源］
-使用場景：［企業內部使用 / 對外銷售］
-
-請比較可選做法，優先考慮人工或現有工具，輸出：
-1. 第一版只做的一件核心工作
-2. 使用者完成任務的流程與最簡實現方式
-3. 本次範圍與暫不做的功能
-4. 試點對象、期間、負責人及資料更新規則
-5. 目前基準、成功標準和回饋方式
-6. 什麼結果支持繼續、調整或停止
-
-對外銷售時討論初始定價；內部使用時聚焦採用意願與投入。缺少的資料請標為待補，建議的目標請標為待團隊確認。</pre></div>
-<p class="small">若 AI 給出的範圍太大，可繼續說：「請縮小到一個部門、一個核心任務，並優先用現有工具。說明這版能驗證什麼。」</p>
-</div></div>
-<div class="result"><p><strong>本步產出</strong>一份可試點的 MVP 方案，寫清對象、核心範圍與驗證標準。</p><label class="done"><input type="checkbox" data-step="mvp">MVP 規劃已完成</label></div>
+<section class="stage" id="segments" aria-labelledby="segments-title">
+  <header class="stage-head"><div class="stage-no">05</div><div><p class="eyebrow">練習四 / rpo-market-segments</p><h2 id="segments-title">市場客群</h2></div></header>
+  <div class="meta-row"><span><strong>Skill</strong> rpo-market-segments</span><span><strong>輸入</strong> 問題修訂版與現有做法</span><span><strong>產出</strong> 候選客群與優先服務對象</span></div>
+  <ol class="steps">
+    <li><h4>先寫下團隊的觀察</h4><p>列出遇到同一問題的角色，寫下他們在什麼情況下需要完成什麼任務。</p></li>
+    <li><h4>帶著初稿與 AI 討論</h4><p>在同一個對話傳送下方提示詞，根據案例回答 AI 的問題。</p></li>
+    <li><h4>由 PO 確認結果</h4><p>選出這次最想服務的一群人，寫下為什麼選他們，以及訪談時想問他們的一個問題。</p></li>
+  </ol>
+  <div class="prompt"><div class="prompt-head"><span>在 AI 對話框傳送</span><button class="copy-btn" type="button" data-copy="segments-prompt">複製提示詞</button></div><pre id="segments-prompt"><span class="prefix" data-skill="rpo-market-segments">$rpo-market-segments</span>
+請根據修訂後的問題，提出 3–5 個可能的客群。分別說明他們在什麼情況下想完成什麼事，以及這項產品為什麼可能適合他們。需要透過訪談確認的地方，請標為假設。</pre></div>
+  <div class="example"><span class="label">授信案例 · 教學範例</span><p>分行業務人員想知道何時能回覆客戶，審查人員則想知道哪些案件已補齊資料。兩者看到同一筆進度，下一步行動可能不同。</p></div>
+  <div class="output"><h3>完成檢查</h3><ul class="checks"><li><label><input type="checkbox">已整理問題修訂版與現有做法。</label></li><li><label><input type="checkbox">已核對候選客群與優先服務對象。</label></li><li><label><input type="checkbox">已記錄 PO 的判斷與待確認事項。</label></li></ul></div>
 </section>
 
-<section class="handover" aria-labelledby="handover-title"><h3 id="handover-title">練習結束，儲存這四份結果</h3><div class="handover-grid"><p><b>01</b>團隊最初的問題與現有做法</p><p><b>02</b>問題探索結果與待驗證假設</p><p><b>03</b>七行願景與價值主張</p><p><b>04</b>MVP 範圍、試點與驗證標準</p></div><p class="small" style="margin:16px 0 0">團隊分享時，說明 AI 補充了什麼、你們修正了什麼，以及最終決定下一步驗證什麼。</p></section>
-<div class="sources"><strong>教材與參考</strong><br>練習順序與案例依據《AI练习.pptx》整理；定義問題的 8 分鐘討論沿用原教材。為便於操作，補充了記錄表、驗證提示詞與完成檢查。技能說明請見 <a href="https://github.com/WeAgileio/rpo-skills/">rpo-skills 儲存庫</a>。本版教材對應的檔案為 <code>skills/rpo-problem-discovery/SKILL.md</code>、<code>skills/rpo-value-proposition/SKILL.md</code>、<code>skills/rpo-mvp/SKILL.md</code>。網頁可離線閱讀；安裝 Skill 與使用 AI 需具備相應工具及存取條件。</div>
-<footer class="author">
-<h2><strong>作者簡介</strong></h2>
-<p>範育銘是 Scrum Inc. 認證培訓師及台灣敏捷協會常務理事，曾陪伴不同規模的企業推動數位與組織轉型。我協助主管對齊目標、釐清決策邊界，建立回饋與協作機制，讓主管能放心授權，團隊也能承擔決策與成果責任。</p>
-<p>我也持續在 <a href="https://weagile.io/">WeAgile</a> 分享組織變革與敏捷實務文章，並提供公開課、企業內訓及教練顧問服務，幫助企業把自組織與自管理，從理念轉化為真正能運作的管理能力。</p>
+<section class="stage" id="vision" aria-labelledby="vision-title">
+  <header class="stage-head"><div class="stage-no">06</div><div><p class="eyebrow">練習五 / VALUE PROPOSITION</p><h2 id="vision-title">願景與價值主張：說清承諾的價值</h2><p>目標：用七行文字說明為誰服務、解決什麼問題、與現有做法有何不同。</p></div></header>
+  <div class="meta-row"><span><strong>Skill</strong> rpo-value-proposition</span><span><strong>輸入</strong> 優先客群 + 問題修訂版 + 願景初稿</span><span><strong>產出</strong> 七行價值主張</span></div>
+  <p>本練習沿用 PPT 的七行願景聲明範本，呼叫 <code>rpo-value-proposition</code> 釐清產品定位。用幾句話說清楚產品值得一試的理由，讓聽的人也能轉述給同事。</p>
+  <ol class="steps">
+    <li><h4>先由團隊寫一版七行初稿</h4><p>根據上一步結果填入下方範本。先聚焦一個主要客群，說明你希望提供的價值；尚未實現或驗證的能力要標記清楚。</p></li>
+    <li><h4>請 AI 檢查定位與表達</h4><p>同時提供問題探索結果和七行初稿，讓 AI 檢查客群、需求、產品能力與比較對象是否一致。</p></li>
+    <li><h4>回答問題，確認定位摘要</h4><p>特別檢查「不同於誰」和「為什麼更適合這個情境」。如果某項優勢還沒有證據，就先標成假設。等團隊確認定位摘要，再請 AI 寫成七行價值主張。</p></li>
+    <li><h4>請同伴用自己的話說一次</h4><p>把這七行念給同伴聽，請對方用一兩句話說說這項產品能幫誰、解決什麼問題。若對方仍說不出目標使用者與主要價值，就繼續簡化。</p></li>
+  </ol>
+  <div class="prompt"><div class="prompt-head"><span>七行願景與價值主張範本</span><button class="copy-btn" type="button" data-copy="vision-template">複製範本</button></div><pre id="vision-template">對於【目標客戶】
+他們【有某項困擾、需求或期待】
+【產品或服務名稱】
+是一種【概括描述】
+能夠【解決關鍵問題的能力】
+不同於【替代產品、服務或現有做法】
+我們的產品【關鍵功能、必要配套與差異】
+
+其中尚未實現或驗證的能力：【請列出】</pre></div>
+  <div class="prompt"><div class="prompt-head"><span>在 AI 對話框傳送 · 附上七行初稿</span><button class="copy-btn" type="button" data-copy="vision-prompt">複製提示詞</button></div><pre id="vision-prompt"><span class="prefix" data-skill="rpo-value-proposition">$rpo-value-proposition</span>
+請根據已經確認的問題與現有替代方案，檢查並修改我們的七行願景與價值主張。
+
+問題探索結果：【貼上練習二的結果與待驗證假設】
+七行初稿：【貼上你填寫的七行範本】
+
+請使用繁體中文，聚焦一個主要客群，保留七行格式。
+請先按 Skill 流程澄清並確認定位摘要，再撰寫。
+請檢查：價值是否回應核心問題，差異是否有依據，描述的能力是否已經具備。
+尚未實現的能力與未經驗證的優勢請明確標記，不要虛構效能、價格或收益。
+最後，請把產品的主要價值寫成一兩句話，讓我們能說給同事聽。</pre></div>
+  <div class="example"><span class="label">授信案例 · 七行價值主張草稿</span><ol class="seven"><li><strong>對於</strong>需要跨部門追蹤授信申請的分行業務人員，</li><li><strong>他們</strong>想知道申請進度和還缺哪些文件，省去反覆查詢和催件的時間，</li><li><strong>企業授信工作平台</strong></li><li><strong>是一種</strong>可以集中查看案件進度與補件資訊的協作平台，</li><li><strong>能夠</strong>幫助同事掌握下一步要處理的事項，</li><li><strong>不同於</strong>用現有系統、Excel、電子郵件和電話分頭追蹤進度的做法，</li><li><strong>我們的產品</strong>規劃用共用看板列出案件進度和待補文件，並訂清楚由誰更新、多久更新一次。</li></ol><p><strong>假設：</strong>這個看板還在規劃中。同事願不願意用、能不能少查幾次進度，都要實際試用才知道。教材提到的自動帶入資料、檢查審核結果，可作為後續方向，是否納入第一版留到下一步判斷。</p></div>
+  <div class="note soft"><strong>PO 的判斷重點：</strong>看到「更好用」或「更聰明」時，可以追問 AI：「哪一種使用者，在做什麼事時，會感受到什麼改變？」若引用競品的價格或效能，先確認資料適用的版本、市場和時間。</div>
+  <div class="output"><h3>完成檢查</h3><ul class="checks"><li><label><input type="checkbox">七行內容完整，且能濃縮為一兩句容易轉述的話。</label></li><li><label><input type="checkbox">主要價值回應上一步的問題，並說明與替代方案的差異。</label></li><li><label><input type="checkbox">團隊已確認定位，尚未具備的能力和待驗證優勢有明確標記。</label></li></ul></div>
+  <p class="handoff">帶到下一步：七行價值主張 + 最重要的價值承諾 + 待驗證假設。</p>
+</section>
+
+<section class="stage" id="goals" aria-labelledby="goals-title">
+  <header class="stage-head"><div class="stage-no">07</div><div><p class="eyebrow">練習六 / rpo-product-goals</p><h2 id="goals-title">產品目標</h2></div></header>
+  <div class="meta-row"><span><strong>Skill</strong> rpo-product-goals</span><span><strong>輸入</strong> 優先客群與七行價值主張</span><span><strong>產出</strong> 可衡量的產品目標</span></div>
+  <ol class="steps">
+    <li><h4>先寫下團隊的觀察</h4><p>選一項希望改變的使用者行為，寫下目前怎麼觀察它。</p></li>
+    <li><h4>帶著初稿與 AI 討論</h4><p>在同一個對話傳送下方提示詞，根據案例回答 AI 的問題。</p></li>
+    <li><h4>由 PO 確認結果</h4><p>核對觀察對象、指標定義及截止日，記下誰負責補足資料。</p></li>
+  </ol>
+  <div class="prompt"><div class="prompt-head"><span>在 AI 對話框傳送</span><button class="copy-btn" type="button" data-copy="goals-prompt">複製提示詞</button></div><pre id="goals-prompt"><span class="prefix" data-skill="rpo-product-goals">$rpo-product-goals</span>
+請依價值主張整理產品目標，列出預期成果、衡量指標、組織效益與期限。請列出目前已掌握的基準值，以及還要蒐集哪些資料。</pre></div>
+  <div class="example"><span class="label">授信案例 · 教學範例</span><p>如果想減少追問，先算算目前每件申請平均會被問幾次進度，再由團隊決定希望降到幾次。</p></div>
+  <div class="output"><h3>完成檢查</h3><ul class="checks"><li><label><input type="checkbox">已整理優先客群與七行價值主張。</label></li><li><label><input type="checkbox">已核對可衡量的產品目標。</label></li><li><label><input type="checkbox">已記錄 PO 的判斷與待確認事項。</label></li></ul></div>
+</section>
+
+<section class="stage" id="refinement" aria-labelledby="refinement-title">
+  <header class="stage-head"><div class="stage-no">08</div><div><p class="eyebrow">練習七 / rpo-requirement-refinement</p><h2 id="refinement-title">需求釐清</h2></div></header>
+  <div class="meta-row"><span><strong>Skill</strong> rpo-requirement-refinement</span><span><strong>輸入</strong> 產品目標與一項需求初稿</span><span><strong>產出</strong> 需求範圍與待釐清事項</span></div>
+  <ol class="steps">
+    <li><h4>先寫下團隊的觀察</h4><p>挑一個能支持目標的需求，寫下誰在什麼情境使用，以及目前最不確定的地方。</p></li>
+    <li><h4>帶著初稿與 AI 討論</h4><p>在同一個對話傳送下方提示詞，根據案例回答 AI 的問題。</p></li>
+    <li><h4>由 PO 確認結果</h4><p>說說這項需求如何幫助團隊達成產品目標，再決定這次要做哪些事、哪些先留到以後。</p></li>
+  </ol>
+  <div class="prompt"><div class="prompt-head"><span>在 AI 對話框傳送</span><button class="copy-btn" type="button" data-copy="refinement-prompt">複製提示詞</button></div><pre id="refinement-prompt"><span class="prefix" data-skill="rpo-requirement-refinement">$rpo-requirement-refinement</span>
+請先向我確認需求的目標、使用情境、範圍與評估依據，再提出調整理由，列出納入、暫緩及仍待確認的事項。</pre></div>
+  <div class="example"><span class="label">授信案例 · 教學範例</span><p>針對「讓業務查進度」，先釐清要看目前狀態、待補文件，還是預估完成日。</p></div>
+  <div class="output"><h3>完成檢查</h3><ul class="checks"><li><label><input type="checkbox">已整理產品目標與一項需求初稿。</label></li><li><label><input type="checkbox">已核對需求範圍與待釐清事項。</label></li><li><label><input type="checkbox">已記錄 PO 的判斷與待確認事項。</label></li></ul></div>
+</section>
+
+<section class="stage" id="split" aria-labelledby="split-title">
+  <header class="stage-head"><div class="stage-no">09</div><div><p class="eyebrow">練習八 / rpo-split</p><h2 id="split-title">需求拆解</h2></div></header>
+  <div class="meta-row"><span><strong>Skill</strong> rpo-split</span><span><strong>輸入</strong> 已確認範圍的需求</span><span><strong>產出</strong> 可獨立驗收的工作項目</span></div>
+  <ol class="steps">
+    <li><h4>先寫下團隊的觀察</h4><p>沿著使用者完成任務的順序走一遍，圈出第一個能單獨帶來價值的結果。</p></li>
+    <li><h4>帶著初稿與 AI 討論</h4><p>在同一個對話傳送下方提示詞，根據案例回答 AI 的問題。</p></li>
+    <li><h4>由 PO 確認結果</h4><p>選一項可以先交付的工作，用一句話說明使用者完成後能做什麼。</p></li>
+  </ol>
+  <div class="prompt"><div class="prompt-head"><span>在 AI 對話框傳送</span><button class="copy-btn" type="button" data-copy="split-prompt">複製提示詞</button></div><pre id="split-prompt"><span class="prefix" data-skill="rpo-split">$rpo-split</span>
+請將已確認的需求拆成能各自展示與驗收的工作項目。每一項都請寫清楚：誰會在什麼情況下使用、用完能完成什麼、這項工作做到哪裡。如果有些項目得先做，也請指出來。</pre></div>
+  <div class="example"><span class="label">授信案例 · 教學範例</span><p>可先讓業務查到一件申請的目前狀態，再增加待補文件明細；兩項都能以使用者操作展示。</p></div>
+  <div class="output"><h3>完成檢查</h3><ul class="checks"><li><label><input type="checkbox">我能說清楚這次要拆解哪一項需求，以及它的範圍。</label></li><li><label><input type="checkbox">已核對可獨立驗收的工作項目。</label></li><li><label><input type="checkbox">已記錄 PO 的判斷與待確認事項。</label></li></ul></div>
+</section>
+
+<section class="stage" id="pbi" aria-labelledby="pbi-title">
+  <header class="stage-head"><div class="stage-no">10</div><div><p class="eyebrow">練習九 / rpo-pbi-template</p><h2 id="pbi-title">撰寫待辦項目</h2></div></header>
+  <div class="meta-row"><span><strong>Skill</strong> rpo-pbi-template</span><span><strong>輸入</strong> 一項拆好的工作項目</span><span><strong>產出</strong> 含需求故事與初版驗收標準的 PBI</span></div>
+  <ol class="steps">
+    <li><h4>先寫下團隊的觀察</h4><p>補上角色、需求動機與範圍，指出團隊討論時容易有不同理解的詞。</p></li>
+    <li><h4>帶著初稿與 AI 討論</h4><p>在同一個對話傳送下方提示詞，根據案例回答 AI 的問題。</p></li>
+    <li><h4>由 PO 確認結果</h4><p>請成員用自己的話重述需求，確認故事與驗收草稿都落在同一範圍。</p></li>
+  </ol>
+  <div class="prompt"><div class="prompt-head"><span>在 AI 對話框傳送</span><button class="copy-btn" type="button" data-copy="pbi-prompt">複製提示詞</button></div><pre id="pbi-prompt"><span class="prefix" data-skill="rpo-pbi-template">$rpo-pbi-template</span>
+請依這項工作選擇合適的故事格式，撰寫一則 Product Backlog Item（PBI），附上初版驗收標準，未決問題另外列出。</pre></div>
+  <div class="example"><span class="label">授信案例 · 教學範例</span><p>身為分行業務人員，我想查到自己負責案件的目前狀態，以便回覆客戶的進度詢問。</p></div>
+  <div class="output"><h3>完成檢查</h3><ul class="checks"><li><label><input type="checkbox">已整理一項拆好的工作項目。</label></li><li><label><input type="checkbox">已核對含需求故事與初版驗收標準的 PBI。</label></li><li><label><input type="checkbox">已記錄 PO 的判斷與待確認事項。</label></li></ul></div>
+</section>
+
+<section class="stage" id="acceptance" aria-labelledby="acceptance-title">
+  <header class="stage-head"><div class="stage-no">11</div><div><p class="eyebrow">練習十 / rpo-acceptance-criteria</p><h2 id="acceptance-title">驗收標準</h2></div></header>
+  <div class="meta-row"><span><strong>Skill</strong> rpo-acceptance-criteria</span><span><strong>輸入</strong> PBI 與初版驗收標準</span><span><strong>產出</strong> 可驗證的驗收情境</span></div>
+  <ol class="steps">
+    <li><h4>先寫下團隊的觀察</h4><p>選一個團隊需要先談清楚的行為，寫下三件事：一開始是什麼狀態、使用者做了什麼、接著應該看到什麼結果。</p></li>
+    <li><h4>帶著初稿與 AI 討論</h4><p>在同一個對話傳送下方提示詞，根據案例回答 AI 的問題。</p></li>
+    <li><h4>由 PO 確認結果</h4><p>和團隊逐一看過每個情境，問一句：「實際操作時，看到什麼結果才算通過？」</p></li>
+  </ol>
+  <div class="prompt"><div class="prompt-head"><span>在 AI 對話框傳送</span><button class="copy-btn" type="button" data-copy="acceptance-prompt">複製提示詞</button></div><pre id="acceptance-prompt"><span class="prefix" data-skill="rpo-acceptance-criteria">$rpo-acceptance-criteria</span>
+請檢視這則 PBI 的驗收草稿，使用 Given–When–Then 改寫。涵蓋主要流程及範圍內的例外情境；未確認的規則先列為問題。</pre></div>
+  <div class="example"><span class="label">授信案例 · 教學範例</span><p>Given 業務負責一筆狀態為「待補件」的申請，When 開啟該案進度，Then 頁面顯示「待補件」。</p></div>
+  <div class="output"><h3>完成檢查</h3><ul class="checks"><li><label><input type="checkbox">已整理 PBI 與初版驗收標準。</label></li><li><label><input type="checkbox">已核對可驗證的驗收情境。</label></li><li><label><input type="checkbox">已記錄 PO 的判斷與待確認事項。</label></li></ul></div>
+</section>
+
+<section class="closing" aria-labelledby="closing-title">
+  <p class="eyebrow">練習交付 / 團隊分享</p><h2 id="closing-title">把各階段的產出放在一起</h2>
+  <p>把各階段的成果放進同一份練習筆記。分享時，說說你們想解決什麼問題、AI 幫你們看見哪些遺漏、團隊最後怎麼決定，以及接下來打算怎麼驗證。</p>
+  <ul class="checklist-summary"><li><span>01</span>全部技能的安裝結果與技能是否可用</li><li><span>02</span>原始問題與現有替代方案</li><li><span>03</span>問題修訂版與待驗證假設</li><li><span>04</span>產品脈絡檔與待補欄位</li><li><span>05</span>候選客群與優先服務對象</li><li><span>06</span>七行價值主張</li><li><span>07</span>可衡量的產品目標</li><li><span>08</span>需求範圍與待釐清事項</li><li><span>09</span>可獨立驗收的工作項目</li><li><span>10</span>含需求故事與初版驗收標準的 PBI</li><li><span>11</span>可驗證的驗收情境</li></ul>
+  <details><summary>AI 一直追問，怎麼繼續練習？</summary><p>優先回答會改變目標使用者或核心問題的事項。如果只是課堂演練且時間有限，可以明確說：「請先依據目前資訊和合理假設產出初稿，逐一標記假設與待驗證事項。」這是一項主動選擇，不能把未經確認的內容視為事實。</p></details>
+  <details><summary>換了對話，AI 忘記前面的內容怎麼辦？</summary><p>把上一階段的確認版和待驗證事項一起貼上到新對話，說明目前要做哪一步。保留來源與狀態，例如「團隊確認的選擇」「教學假設」「待訪談驗證」，幫助 AI 理解哪些內容可以繼續使用。</p></details>
+  <details><summary>怎麼知道這次練習做得好不好？</summary><p>檢查產出是否相互銜接：驗收情境能否檢查 PBI 的預期行為？這項工作如何支持產品目標？價值主張是否回應最初的問題？每個關鍵主張是否有依據，或明確列為待驗證？請一位同伴用自己的話說說，這則 PBI 和它的驗收標準如何回應一開始的問題。</p></details>
+</section>
+<footer>
+  <strong>內容依據與使用說明</strong>
+  <p>問題探索、七行價值主張與授信案例沿用《AI练习.pptx》。九項技能練習沿用相同的 PO 與 AI 協作方式。</p>
+  <p>操作說明、可複製範本、檢查項及授信情境範例為教學補充。七行範本沿用教材及本機的技能檔案，是對 Geoffrey A. Moore 定位方法的教學改寫。本指南選用教材的授信案例貫穿練習；未採用 Tesla 案例中的歷史價格與續航對比。</p>
+  <ul><li><a href="https://github.com/WeAgileio/rpo-skills/" target="_blank" rel="noopener noreferrer">教材提供的 rpo-skills 儲存庫</a>：Skill 名稱和流程與本次工作區 README 及各技能的 SKILL.md 核對；安裝時應再次讀取儲存庫說明。</li><li><a href="https://developers.openai.com/codex/skills/" target="_blank" rel="noopener noreferrer">OpenAI：Skills 使用與本機目錄</a> · <a href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener noreferrer">Anthropic：Claude Code Skills</a>。工具用法核對日期：2026-11-18，介面以實際版本為準。</li></ul>
+  <p>本檔案可離線閱讀。開啟外部網站、下載 Skill 或使用 AI 對話時，需要連上網路並使用對應的工具。複製按鈕如受瀏覽器限制，可直接選取文字複製。</p>
+  <p id="creator-name">製作者：<a href="https://yumingfan.me" target="_blank" rel="noopener noreferrer">老范</a></p>
 </footer>
-<!-- 作者簡介 Markdown 原文，完整保留 -->
-<script type="text/markdown" id="author-markdown">## **作者簡介**
-範育銘是 Scrum Inc. 認證培訓師及台灣敏捷協會常務理事，曾陪伴不同規模的企業推動數位與組織轉型。我協助主管對齊目標、釐清決策邊界，建立回饋與協作機制，讓主管能放心授權，團隊也能承擔決策與成果責任。
-我也持續在 [WeAgile](https://weagile.io/) 分享組織變革與敏捷實務文章，並提供公開課、企業內訓及教練顧問服務，幫助企業把自組織與自管理，從理念轉化為真正能運作的管理能力。</script>
-<div class="footerline"><span>AI × PRODUCT OWNER / SKILL 練習指南</span><a href="#main">回到開頭 ↑</a></div>
-</main></div>
-<div class="toast" role="status" aria-live="polite" hidden></div>
+</main>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script>
-(()=>{
-'use strict';
-const toast=document.querySelector('.toast');let timer;
-function notify(text){toast.textContent=text;toast.hidden=false;clearTimeout(timer);timer=setTimeout(()=>{toast.hidden=true;},3500);}
-document.querySelectorAll('[data-copy]').forEach(button=>button.addEventListener('click',async()=>{
- const source=document.getElementById(button.dataset.copy),text=source.textContent;let copied=false;
- try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);copied=true;}}catch(e){}
- if(!copied){const input=document.createElement('textarea');input.value=text;input.style.position='fixed';input.style.left='-9999px';document.body.append(input);input.select();try{copied=document.execCommand('copy');}catch(e){}input.remove();button.focus();}
- if(copied){notify('已複製。貼上後，請替換［ ］中的內容。');}
- else{const range=document.createRange();range.selectNodeContents(source);const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);notify('請按 Ctrl+C 或 ⌘C 複製選中的內容。');}
-}));
-const checks=[...document.querySelectorAll('[data-step]')],key='weagile-ai-po-guide-progress-v1';
-let saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')||{};}catch(e){}
-checks.forEach(c=>{c.checked=saved[c.dataset.step]===true;});
-function update(){const count=checks.filter(c=>c.checked).length;document.getElementById('progress').value=count;document.getElementById('progress-text').textContent=count+' / 5';}
-checks.forEach(c=>c.addEventListener('change',()=>{update();try{localStorage.setItem(key,JSON.stringify(Object.fromEntries(checks.map(c=>[c.dataset.step,c.checked]))));}catch(e){notify('目前瀏覽器無法儲存進度，本次頁面仍可勾選。');}}));update();
-const links=[...document.querySelectorAll('nav a')],sections=[...document.querySelectorAll('main>.section')];
-function markActive(id){links.forEach(a=>{const active=a.hash==='#'+id;a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','step');else a.removeAttribute('aria-current');});}
-let scheduled=false;function onScroll(){if(scheduled)return;scheduled=true;requestAnimationFrame(()=>{let current=sections[0];for(const s of sections){if(s.getBoundingClientRect().top<=window.innerHeight*.3)current=s;}markActive(current.id);scheduled=false;});}
-window.addEventListener('scroll',onScroll,{passive:true});onScroll();
-document.getElementById('print').addEventListener('click',()=>window.print());
-let openDetails=[];window.addEventListener('beforeprint',()=>{openDetails=[...document.querySelectorAll('details')].filter(d=>!d.open);openDetails.forEach(d=>d.open=true);});window.addEventListener('afterprint',()=>openDetails.forEach(d=>d.open=false));
+(() => {
+  const select = document.getElementById('tool-select');
+  const applyTool = () => {
+    const claude = select.value === 'claude';
+    document.querySelectorAll('[data-tool-name]').forEach(el => el.textContent = claude ? 'Claude Code' : 'Codex');
+    document.querySelectorAll('[data-skill-path]').forEach(el => el.textContent = claude ? '.claude/skills/' : '.agents/skills/');
+    document.querySelectorAll('[data-skill]').forEach(el => el.textContent = (claude ? '/' : '$') + el.dataset.skill);
+  };
+  select.addEventListener('change', applyTool);
+  applyTool();
+  let toastTimer;
+  function notify(message) {
+    const toast = document.getElementById('toast');
+    toast.textContent = message;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.textContent = '', 3500);
+  }
+  document.querySelectorAll('[data-copy]').forEach(button => button.addEventListener('click', async () => {
+    const target = document.getElementById(button.dataset.copy);
+    const text = target.textContent.trim();
+    let copied = false;
+    try {
+      await navigator.clipboard.writeText(text);
+      copied = true;
+    } catch (_) {
+      const field = document.createElement('textarea');
+      field.value = text;
+      field.setAttribute('aria-label', '待複製的提示詞');
+      field.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0';
+      document.body.appendChild(field);
+      field.select();
+      try { copied = document.execCommand('copy'); } catch (_) {}
+      field.remove();
+      button.focus();
+    }
+    if (copied) {
+      notify('已複製，請把【】裡的提示換成你的內容。');
+    } else {
+      const range = document.createRange();
+      range.selectNodeContents(target);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      notify('已選取文字，請按 Ctrl+C 或 ⌘C 複製。');
+    }
+  }));
+  const checks = [...document.querySelectorAll('.checks input')];
+  const updateProgress = () => {
+    const count = checks.filter(el => el.checked).length;
+    document.getElementById('progress-label').textContent = `完成檢查 ${count} / ${checks.length}`;
+    document.getElementById('progress-fill').style.width = `${count / checks.length * 100}%`;
+  };
+  const progressKey = 'weagile-ai-po-guide-progress-v2';
+  const legacyChecks = { define: [0, 1], explore: [1, 2], vision: [0, 1] };
+  let saved = {};
+  try {
+    const current = localStorage.getItem(progressKey);
+    if (current !== null) {
+      saved = JSON.parse(current) || {};
+    } else {
+      const legacy = JSON.parse(localStorage.getItem('weagile-ai-po-guide-progress-v1')) || {};
+      for (const [stage, indices] of Object.entries(legacyChecks)) {
+        if (legacy[stage] === true) {
+          for (const index of indices) saved[stage + '-' + index] = true;
+        }
+      }
+    }
+  } catch {}
+  checks.forEach(el => {
+    const stage = el.closest('.stage');
+    const index = [...stage.querySelectorAll('.checks input')].indexOf(el);
+    const key = stage.id + '-' + index;
+    el.checked = saved[key] === true;
+    el.addEventListener('change', () => {
+      saved[key] = el.checked;
+      updateProgress();
+      try {
+        localStorage.setItem(progressKey, JSON.stringify(saved));
+      } catch {
+        notify('這個瀏覽器無法儲存進度，本次勾選仍然有效。');
+      }
+    });
+  });
+  updateProgress();
+  const links = [...document.querySelectorAll('nav a')];
+  const stages = [...document.querySelectorAll('.stage')];
+  let scheduled = false;
+  const updateNav = () => {
+    let active = stages[0];
+    for (const stage of stages) if (stage.getBoundingClientRect().top <= 160) active = stage;
+    links.forEach(link => {
+      const current = link.hash === '#' + active.id;
+      link.classList.toggle('active', current);
+      if (current) link.setAttribute('aria-current', 'step'); else link.removeAttribute('aria-current');
+    });
+    scheduled = false;
+  };
+  window.addEventListener('scroll', () => {
+    if (!scheduled) { requestAnimationFrame(updateNav); scheduled = true; }
+  }, {passive:true});
+  updateNav();
+  document.getElementById('print-btn').addEventListener('click', () => window.print());
+  let openBeforePrint = [];
+  window.addEventListener('beforeprint', () => {
+    openBeforePrint = [...document.querySelectorAll('details')].map(el => [el, el.open]);
+    openBeforePrint.forEach(([el]) => el.open = true);
+  });
+  window.addEventListener('afterprint', () => openBeforePrint.forEach(([el, open]) => el.open = open));
 })();
 </script>
 </body>
