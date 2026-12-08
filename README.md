@@ -201,6 +201,11 @@ rpo-skills/
 
 ## Release Notes
 
+### v0.3.0 — 2026-12-08
+
+- 破壞性變更：已移除 rpo-handoff。升級時，請從既有提示詞與工作流程中移除 $rpo-handoff 呼叫。
+- 技能總數由 14 個調整為 13 個，包含 $rpo 導航與 12 個可推薦的技能。README 清單與導航已同步更新。
+
 ### v0.2.0 — 2026-12-08
 
 - 破壞性變更：技能改用 rpo- 前綴，導航仍使用 $rpo。升級時請依 README 清單安裝新版技能，並更新提示詞中的舊名稱，例如將 $initial-problem-discovery 改為 $rpo-problem-discovery，將 $ac 改為 $rpo-acceptance-criteria。
