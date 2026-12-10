@@ -47,7 +47,7 @@
     <a href="#acceptance"><b>11</b>驗收標準</a>
   </nav>
   <div class="side-bottom">
-    <strong id="progress-label" aria-live="polite">完成檢查 0 / 33</strong>
+    <strong id="progress-label" aria-live="polite">完成檢查 0 / 38</strong>
     <div class="progress-track" aria-hidden="true"><span id="progress-fill"></span></div>
     你可以勾選已完成的項目。進度會儲存在這個瀏覽器，方便下次繼續。<br>每完成一階段，再進入下一階段。
     <button id="print-btn" type="button">列印 / 另存為 PDF</button>
@@ -106,16 +106,8 @@
     <li><h4>準備一個練習資料夾</h4><p>在電腦上建立 <code>ai-po-practice</code> 資料夾，放入練習筆記。開啟並登入 Codex 或 Claude Code，再在該工具中選擇或進入這個資料夾作為工作專案。請使用具備本機檔案操作權限的環境。</p></li>
     <li><h4>複製安裝提示詞</h4><p>下面兩種方式<strong>二選一</strong>。已開啟練習資料夾時用方法 A；要安裝到另一個位置時用方法 B。請把提示詞貼到 AI 工具的對話框。這段文字不用在終端機執行。</p></li>
   </ol>
-  <div class="prompt"><div class="prompt-head"><span>方法 A · 安裝到目前工作資料夾（推薦）</span><button class="copy-btn" type="button" data-copy="install-current">複製提示詞</button></div><pre id="install-current">請檢查這個 GitHub 專案的內容與安裝說明：
-https://github.com/WeAgileio/rpo-skills/
-若已下載本版教材，請優先使用同一份儲存庫的 skills/ 作為安裝來源。
-
-我使用的是 <span data-tool-name>Codex</span>。請先確認目前工作資料夾的完整路徑，再把來源 skills/ 下所有包含 SKILL.md 的技能安裝到該專案的 <span data-skill-path>.agents/skills/</span>。
-
-請複製每個技能的完整目錄，保留 SKILL.md 及附帶資源。
-安裝後逐一驗證 SKILL.md 存在且可讀取，列出實際安裝路徑、技能名稱與呼叫方式。
-若已有同名技能、路徑不明確或無法下載，請先說明，請保留原有內容。
-請用繁體中文回覆。</pre><p class="hint">看一下 AI 列出的路徑，確認它指向你建立的練習資料夾。</p></div>
+  <div class="prompt"><div class="prompt-head"><span>方法 A · 安裝到目前工作資料夾（推薦）</span><button class="copy-btn" type="button" data-copy="install-current">複製提示詞</button></div><pre id="install-current">幫我安裝這個skill到這個專案中
+https://github.com/WeAgileio/rpo-skills/</pre><p class="hint">看一下 AI 列出的路徑，確認它指向你建立的練習資料夾。</p></div>
   <details><summary>方法 B · 我想指定安裝資料夾</summary><div class="prompt"><div class="prompt-head"><span>替換【練習專案的完整路徑】後傳送</span><button class="copy-btn" type="button" data-copy="install-target">複製提示詞</button></div><pre id="install-target">請檢查這個 GitHub 專案的內容與安裝說明：
 https://github.com/WeAgileio/rpo-skills/
 若已下載本版教材，請優先使用同一份儲存庫的 skills/ 作為安裝來源。
@@ -150,13 +142,9 @@ https://github.com/WeAgileio/rpo-skills/
     <li><h4>核對並準備分享（第 7–8 分鐘）</h4><p>請另一位成員用自己的話說一次，看看大家理解的問題是否相同。保留一個問題初稿，標出不確定的觀察，準備向團隊分享。</p></li>
   </ol>
   <div class="prompt"><div class="prompt-head"><span>填寫範本 · 先寫在自己的練習筆記中</span><button class="copy-btn" type="button" data-copy="problem-template">複製範本</button></div><pre id="problem-template">產品或服務：【名稱】
-優先使用者：【誰】
-工作情境：【什麼時候、正在做什麼】
 問題（Problem）：【具體困難與影響，1–3 項】
-現有替代方案（Existing Alternatives）：【現在使用的工具、流程或人工做法】
-依據：【親身觀察、已有資料，或目前的判斷】
-尚不確定：【待驗證的假設】</pre></div>
-  <div class="example"><span class="label">授信案例 · 問題初稿範例</span><dl><dt>產品與使用者</dt><dd>企業授信工作平台；暫以需要追蹤申請進度的分行業務人員為優先對象。</dd><dt>問題</dt><dd>業務人員看不到授信申請進度，得重複輸入資料、反覆查詢。需要其他部門補件時，也常要等。</dd><dt>現有替代方案</dt><dd>結合現有授信系統、Excel、電子郵件和電話追蹤進度。</dd><dt>待驗證</dt><dd>哪類人員最受影響？「進度不透明」具體發生在哪裡？業務得反覆查詢、跨部門補件又慢，這兩件事的原因相同嗎？</dd></dl></div>
+現有替代方案（Existing Alternatives）：【現在使用的工具、流程或人工做法】</pre></div>
+  <div class="example"><span class="label">授信案例 · 問題初稿範例</span><dl><dt>產品或服務</dt><dd>企業授信工作平台</dd><dt>問題（Problem）</dt><dd>分行業務人員看不到授信申請目前由哪個部門處理。客戶詢問進度時，業務得逐一聯絡承辦人，客戶也得等候回覆。</dd><dt>現有替代方案（Existing Alternatives）</dt><dd>業務先查授信系統，再用電話或電子郵件向承辦人確認，並將最新進度記在 Excel。</dd></dl></div>
   <div class="output"><h3>完成檢查</h3><ul class="checks"><li><label><input type="checkbox">團隊能用簡短文字說清使用者的困難與影響。</label></li><li><label><input type="checkbox">已共同討論並列出目前知道的現有替代方案。</label></li><li><label><input type="checkbox">已標記假設，且能向其他成員分享問題初稿。</label></li></ul></div>
   <p class="handoff">帶到下一步：問題初稿 + 現有替代方案 + 不確定事項。</p>
 </section>
@@ -170,21 +158,23 @@ https://github.com/WeAgileio/rpo-skills/
     <li><h4>依序回答 AI 的問題</h4><p>每次根據自己的觀察回答；不知道時可說「目前沒有資料，請列為待驗證假設」。AI 可能會問誰最受影響、具體困難是什麼、目前如何處理。</p></li>
     <li><h4>確認摘要，再檢查修訂結果</h4><p>閱讀 AI 對使用者、情境、問題和現有做法的摘要，明確回答「確認」或指出要修正的部分。收到結果後，刪去沒有依據的斷言，列出還需要確認的問題。</p></li>
   </ol>
-  <div class="prompt"><div class="prompt-head"><span>在 AI 對話框傳送 · 替換【問題初稿】</span><button class="copy-btn" type="button" data-copy="explore-prompt">複製提示詞</button></div><pre id="explore-prompt"><span class="prefix" data-skill="rpo-problem-discovery">$rpo-problem-discovery</span>
-請幫我檢查以下產品問題還有哪些遺漏，並整理「問題（Problem）」和「現有替代方案（Existing Alternatives）」。
+  <div class="prompt"><div class="prompt-head"><span>在 AI 對話框傳送 · 授信案例</span><button class="copy-btn" type="button" data-copy="explore-prompt">複製提示詞</button></div><pre id="explore-prompt"><span class="prefix" data-skill="rpo-problem-discovery">$rpo-problem-discovery</span> 請幫我檢查以下產品問題還有哪些遺漏。
 
-【貼上練習一的問題初稿，包含產品、使用者、情境、問題、現有做法與依據】
+<strong>範例</strong>
+<strong>產品或服務</strong>
+企業授信工作平台
 
-本次先做初始產品定位，請先說明你使用的 Skill，再按其流程探索。
-每次只問一個必要問題。我不清楚的部分請標為假設，不要當成使用者證據。
-請先摘要說明你對問題的理解，等我確認後，再整理成下一個練習要用的版本。
-請使用繁體中文，並保留關鍵假設、待驗證事項及需要向誰確認。</pre></div>
+<strong>問題（Problem）</strong>
+分行業務人員看不到授信申請目前由哪個部門處理。客戶詢問進度時，業務得逐一聯絡承辦人，客戶也得等候回覆。
+
+<strong>現有替代方案（Existing Alternatives）</strong>
+業務先查授信系統，再用電話或電子郵件向承辦人確認，並將最新進度記在 Excel。</pre></div>
   <div class="two-col">
     <div class="example"><span class="label">如何回答 AI · 範例</span><p><strong>AI：</strong>你們想優先幫助哪一類使用者？</p><p><strong>你：</strong>先聚焦分行業務人員。他們需要追蹤授信申請進度，這是我們的初步判斷，尚未訪談驗證。請先按這個範圍繼續。</p></div>
     <div class="example"><span class="label">修訂結果 · 教學範例</span><p><strong>問題：</strong>追蹤授信申請時，進度資訊分散，業務人員得反覆查詢或找人確認，才知道案件進度和還缺哪些文件。</p><p><strong>現有做法：</strong>現有授信系統、Excel、電子郵件和電話一起追蹤進度。<br><strong>待驗證：</strong>資訊是否確實分散？追問造成多大負擔？</p></div>
   </div>
   <div class="note soft"><strong>PO 的判斷重點：</strong>AI 新增的內容是事實、推論，還是假設？問題是否仍以使用者的困難為中心？如果 AI 一開始就列出一長串功能，你可以說：「先幫我釐清使用者遇到什麼困難、現在怎麼處理。解法等一下再談。」</div>
-  <div class="output"><h3>完成檢查</h3><ul class="checks"><li><label><input type="checkbox">已實際呼叫 rpo-problem-discovery，並確認 AI 對問題的理解。</label></li><li><label><input type="checkbox">已有簡潔的問題與現有替代方案修訂版。</label></li><li><label><input type="checkbox">已區分已知資訊與假設，記錄後續需要驗證的內容。</label></li></ul></div>
+  <div class="output"><h3>完成檢查</h3><ul class="checks"><li><label><input type="checkbox">已實際呼叫 rpo-problem-discovery，並確認 AI 對問題的理解。</label></li><li><label><input type="checkbox">已有簡潔的問題與現有替代方案修訂版。</label></li><li><label><input type="checkbox">已區分已知資訊與假設，記錄後續需要驗證的內容。</label></li><li><label><input type="checkbox">已使用 <code data-skill="rpo-sync-stp">$rpo-sync-stp</code> 將目前的討論成果同步到 <code>RPO-CONTEXT.md</code>。</label></li></ul></div>
   <p class="handoff">帶到下一步：確認後的目標使用者、問題、替代方案與關鍵假設。</p>
 </section>
 
@@ -196,10 +186,8 @@ https://github.com/WeAgileio/rpo-skills/
     <li><h4>帶著初稿與 AI 討論</h4><p>在同一個對話傳送下方提示詞，根據案例回答 AI 的問題。</p></li>
     <li><h4>由 PO 確認結果</h4><p>逐項核對檔案與對話來源，確認問題探索中的推測仍保留為假設。</p></li>
   </ol>
-  <div class="prompt"><div class="prompt-head"><span>在 AI 對話框傳送</span><button class="copy-btn" type="button" data-copy="sync-prompt">複製提示詞</button></div><pre id="sync-prompt"><span class="prefix" data-skill="rpo-sync-stp">$rpo-sync-stp</span>
-請根據目前對話同步 RPO-CONTEXT.md。先讀取既有內容，保留有效資訊，缺少的欄位標示「尚未提供」。請列出這次更新與仍待補充的項目。</pre></div>
-  <div class="example"><span class="label">授信案例 · 教學範例</span><p>若只討論過「業務人員反覆追問進度」，就先保留這項觀察，市場客群可標示「尚未提供」。</p></div>
-  <div class="output"><h3>完成檢查</h3><ul class="checks"><li><label><input type="checkbox">已整理目前對話與既有產品脈絡。</label></li><li><label><input type="checkbox">已核對產品脈絡檔與待補欄位。</label></li><li><label><input type="checkbox">已記錄 PO 的判斷與待確認事項。</label></li></ul></div>
+  <div class="prompt"><div class="prompt-head"><span>在 AI 對話框傳送</span><button class="copy-btn" type="button" data-copy="sync-prompt">複製提示詞</button></div><pre id="sync-prompt"><span class="prefix" data-skill="rpo-sync-stp">$rpo-sync-stp</span></pre></div>
+  <div class="output"><h3>完成檢查</h3><ul class="checks"><li><label><input type="checkbox">已整理目前對話與既有產品脈絡。</label></li><li><label><input type="checkbox">已核對產品脈絡檔與待補欄位。</label></li><li><label><input type="checkbox">已記錄 PO 的判斷與待確認事項。</label></li><li><label><input type="checkbox">已使用 <code data-skill="rpo-sync-stp">$rpo-sync-stp</code> 將目前的討論成果同步到 <code>RPO-CONTEXT.md</code>。</label></li></ul></div>
 </section>
 
 <section class="stage" id="segments" aria-labelledby="segments-title">
@@ -210,10 +198,13 @@ https://github.com/WeAgileio/rpo-skills/
     <li><h4>帶著初稿與 AI 討論</h4><p>在同一個對話傳送下方提示詞，根據案例回答 AI 的問題。</p></li>
     <li><h4>由 PO 確認結果</h4><p>選出這次最想服務的一群人，寫下為什麼選他們，以及訪談時想問他們的一個問題。</p></li>
   </ol>
-  <div class="prompt"><div class="prompt-head"><span>在 AI 對話框傳送</span><button class="copy-btn" type="button" data-copy="segments-prompt">複製提示詞</button></div><pre id="segments-prompt"><span class="prefix" data-skill="rpo-market-segments">$rpo-market-segments</span>
-請根據修訂後的問題，提出 3–5 個可能的客群。分別說明他們在什麼情況下想完成什麼事，以及這項產品為什麼可能適合他們。需要透過訪談確認的地方，請標為假設。</pre></div>
-  <div class="example"><span class="label">授信案例 · 教學範例</span><p>分行業務人員想知道何時能回覆客戶，審查人員則想知道哪些案件已補齊資料。兩者看到同一筆進度，下一步行動可能不同。</p></div>
-  <div class="output"><h3>完成檢查</h3><ul class="checks"><li><label><input type="checkbox">已整理問題修訂版與現有做法。</label></li><li><label><input type="checkbox">已核對候選客群與優先服務對象。</label></li><li><label><input type="checkbox">已記錄 PO 的判斷與待確認事項。</label></li></ul></div>
+  <div class="prompt"><div class="prompt-head"><span>提示詞</span><button class="copy-btn" type="button" data-copy="segments-prompt">複製提示詞</button></div><pre id="segments-prompt"><span class="prefix" data-skill="rpo-market-segments">$rpo-market-segments</span>
+基於目前的產品定位，幫我看看還有哪些地方可能考慮不周。
+除了已經討論過的用戶，還有哪些人可能會使用這項產品？請辨識 3–5 個潛在用戶族群，並分析各族群的角色。</pre></div>
+  <div class="prompt"><div class="prompt-head"><span>授信範例</span><button class="copy-btn" type="button" data-copy="segments-example">複製範例</button></div><pre id="segments-example"><span class="prefix" data-skill="rpo-market-segments">$rpo-market-segments</span>
+我們目前先考慮需要回覆客戶進度的分行業務。從授信案件的送件、審查到補件，還有哪些人的需求可能被我們漏掉？
+請辨識 3–5 個潛在用戶族群，說明各自在授信流程中扮演什麼角色，以及什麼時候會需要查詢或更新案件進度。</pre></div>
+  <div class="output"><h3>完成檢查</h3><ul class="checks"><li><label><input type="checkbox">已整理問題修訂版與現有做法。</label></li><li><label><input type="checkbox">已核對候選客群與優先服務對象。</label></li><li><label><input type="checkbox">已記錄 PO 的判斷與待確認事項。</label></li><li><label><input type="checkbox">已使用 <code data-skill="rpo-sync-stp">$rpo-sync-stp</code> 將目前的討論成果同步到 <code>RPO-CONTEXT.md</code>。</label></li></ul></div>
 </section>
 
 <section class="stage" id="vision" aria-labelledby="vision-title">
@@ -235,20 +226,20 @@ https://github.com/WeAgileio/rpo-skills/
 我們的產品【關鍵功能、必要配套與差異】
 
 其中尚未實現或驗證的能力：【請列出】</pre></div>
-  <div class="prompt"><div class="prompt-head"><span>在 AI 對話框傳送 · 附上七行初稿</span><button class="copy-btn" type="button" data-copy="vision-prompt">複製提示詞</button></div><pre id="vision-prompt"><span class="prefix" data-skill="rpo-value-proposition">$rpo-value-proposition</span>
-請根據已經確認的問題與現有替代方案，檢查並修改我們的七行願景與價值主張。
-
-問題探索結果：【貼上練習二的結果與待驗證假設】
-七行初稿：【貼上你填寫的七行範本】
-
-請使用繁體中文，聚焦一個主要客群，保留七行格式。
-請先按 Skill 流程澄清並確認定位摘要，再撰寫。
-請檢查：價值是否回應核心問題，差異是否有依據，描述的能力是否已經具備。
-尚未實現的能力與未經驗證的優勢請明確標記，不要虛構效能、價格或收益。
-最後，請把產品的主要價值寫成一兩句話，讓我們能說給同事聽。</pre></div>
   <div class="example"><span class="label">授信案例 · 七行價值主張草稿</span><ol class="seven"><li><strong>對於</strong>需要跨部門追蹤授信申請的分行業務人員，</li><li><strong>他們</strong>想知道申請進度和還缺哪些文件，省去反覆查詢和催件的時間，</li><li><strong>企業授信工作平台</strong></li><li><strong>是一種</strong>可以集中查看案件進度與補件資訊的協作平台，</li><li><strong>能夠</strong>幫助同事掌握下一步要處理的事項，</li><li><strong>不同於</strong>用現有系統、Excel、電子郵件和電話分頭追蹤進度的做法，</li><li><strong>我們的產品</strong>規劃用共用看板列出案件進度和待補文件，並訂清楚由誰更新、多久更新一次。</li></ol><p><strong>假設：</strong>這個看板還在規劃中。同事願不願意用、能不能少查幾次進度，都要實際試用才知道。教材提到的自動帶入資料、檢查審核結果，可作為後續方向，是否納入第一版留到下一步判斷。</p></div>
+  <div class="prompt"><div class="prompt-head"><span>提示詞</span><button class="copy-btn" type="button" data-copy="vision-prompt">複製提示詞</button></div><pre id="vision-prompt"><span class="prefix" data-skill="rpo-value-proposition">$rpo-value-proposition</span>，優化以下內容
+{你們的產品的電梯簡報}</pre></div>
+  <div class="prompt"><div class="prompt-head"><span>授信範例</span><button class="copy-btn" type="button" data-copy="vision-example">複製範例</button></div><pre id="vision-example"><span class="prefix" data-skill="rpo-value-proposition">$rpo-value-proposition</span>，優化以下內容
+
+對於案件量高、跨部門交接頻繁的分行與授信中心，以及其中的企業金融業務、徵信與授信審查人員，
+他們需要掌握授信案件進度與缺件資訊，減少重複登打、查詢和跨部門催件的時間。
+企業授信工作平台
+是一種整合案件進度、資料與作業流程的授信協作平台，
+能夠讓同仁更容易掌握案件狀態與待補資料，改善交接並及早發現流程瓶頸。
+不同於既有授信系統搭配 Excel、郵件及電話分散追蹤的做法，
+我們的產品以進度與缺件看板集中呈現案件資訊，並分階段導入資料帶入與審查檢核，支援同仁將更多時間投入授信審查。</pre></div>
   <div class="note soft"><strong>PO 的判斷重點：</strong>看到「更好用」或「更聰明」時，可以追問 AI：「哪一種使用者，在做什麼事時，會感受到什麼改變？」若引用競品的價格或效能，先確認資料適用的版本、市場和時間。</div>
-  <div class="output"><h3>完成檢查</h3><ul class="checks"><li><label><input type="checkbox">七行內容完整，且能濃縮為一兩句容易轉述的話。</label></li><li><label><input type="checkbox">主要價值回應上一步的問題，並說明與替代方案的差異。</label></li><li><label><input type="checkbox">團隊已確認定位，尚未具備的能力和待驗證優勢有明確標記。</label></li></ul></div>
+  <div class="output"><h3>完成檢查</h3><ul class="checks"><li><label><input type="checkbox">七行內容完整，且能濃縮為一兩句容易轉述的話。</label></li><li><label><input type="checkbox">主要價值回應上一步的問題，並說明與替代方案的差異。</label></li><li><label><input type="checkbox">團隊已確認定位，尚未具備的能力和待驗證優勢有明確標記。</label></li><li><label><input type="checkbox">已使用 <code data-skill="rpo-sync-stp">$rpo-sync-stp</code> 將目前的討論成果同步到 <code>RPO-CONTEXT.md</code>。</label></li></ul></div>
   <p class="handoff">帶到下一步：七行價值主張 + 最重要的價值承諾 + 待驗證假設。</p>
 </section>
 
@@ -260,10 +251,20 @@ https://github.com/WeAgileio/rpo-skills/
     <li><h4>帶著初稿與 AI 討論</h4><p>在同一個對話傳送下方提示詞，根據案例回答 AI 的問題。</p></li>
     <li><h4>由 PO 確認結果</h4><p>核對觀察對象、指標定義及截止日，記下誰負責補足資料。</p></li>
   </ol>
-  <div class="prompt"><div class="prompt-head"><span>在 AI 對話框傳送</span><button class="copy-btn" type="button" data-copy="goals-prompt">複製提示詞</button></div><pre id="goals-prompt"><span class="prefix" data-skill="rpo-product-goals">$rpo-product-goals</span>
-請依價值主張整理產品目標，列出預期成果、衡量指標、組織效益與期限。請列出目前已掌握的基準值，以及還要蒐集哪些資料。</pre></div>
-  <div class="example"><span class="label">授信案例 · 教學範例</span><p>如果想減少追問，先算算目前每件申請平均會被問幾次進度，再由團隊決定希望降到幾次。</p></div>
-  <div class="output"><h3>完成檢查</h3><ul class="checks"><li><label><input type="checkbox">已整理優先客群與七行價值主張。</label></li><li><label><input type="checkbox">已核對可衡量的產品目標。</label></li><li><label><input type="checkbox">已記錄 PO 的判斷與待確認事項。</label></li></ul></div>
+  <div class="prompt"><div class="prompt-head"><span>提示詞</span><button class="copy-btn" type="button" data-copy="goals-prompt">複製提示詞</button></div><pre id="goals-prompt"><span class="prefix" data-skill="rpo-product-goals">$rpo-product-goals</span> 幫我們優化目前設定的產品目標
+{你們目前的產品目標}</pre></div>
+  <div class="prompt"><div class="prompt-head"><span>授信範例</span><button class="copy-btn" type="button" data-copy="goals-example">複製範例</button></div><pre id="goals-example"><span class="prefix" data-skill="rpo-product-goals">$rpo-product-goals</span> 幫我們優化目前設定的產品目標
+
+What｜企業金融業務接到客戶來電時，能當場說明授信案件目前由哪個部門處理，以及還缺哪些文件。
+
+Why｜讓客戶在同一通電話中知道案件進度與下一步，減少等待業務查詢後回電的時間。
+
+KPI｜當場答覆率＝在該通電話中完整答覆的件數 ÷ 客戶來電詢問案件進度或缺件的總件數。基準值待量測，目標值與衡量期間待確認。
+
+ROI｜預期業務能減少查詢與回電的工時，授信審查人員也能少花時間回覆進度詢問，將更多時間用於案件審查。實際節省的工時待量測。
+
+Done by｜試辦分行與起訖日期待確認，預計在試辦結束時檢視當場答覆率與節省的工時。</pre></div>
+  <div class="output"><h3>完成檢查</h3><ul class="checks"><li><label><input type="checkbox">已整理優先客群與七行價值主張。</label></li><li><label><input type="checkbox">已核對可衡量的產品目標。</label></li><li><label><input type="checkbox">已記錄 PO 的判斷與待確認事項。</label></li><li><label><input type="checkbox">已使用 <code data-skill="rpo-sync-stp">$rpo-sync-stp</code> 將目前的討論成果同步到 <code>RPO-CONTEXT.md</code>。</label></li></ul></div>
 </section>
 
 <section class="stage" id="refinement" aria-labelledby="refinement-title">
@@ -274,9 +275,19 @@ https://github.com/WeAgileio/rpo-skills/
     <li><h4>帶著初稿與 AI 討論</h4><p>在同一個對話傳送下方提示詞，根據案例回答 AI 的問題。</p></li>
     <li><h4>由 PO 確認結果</h4><p>說說這項需求如何幫助團隊達成產品目標，再決定這次要做哪些事、哪些先留到以後。</p></li>
   </ol>
-  <div class="prompt"><div class="prompt-head"><span>在 AI 對話框傳送</span><button class="copy-btn" type="button" data-copy="refinement-prompt">複製提示詞</button></div><pre id="refinement-prompt"><span class="prefix" data-skill="rpo-requirement-refinement">$rpo-requirement-refinement</span>
-請先向我確認需求的目標、使用情境、範圍與評估依據，再提出調整理由，列出納入、暫緩及仍待確認的事項。</pre></div>
-  <div class="example"><span class="label">授信案例 · 教學範例</span><p>針對「讓業務查進度」，先釐清要看目前狀態、待補文件，還是預估完成日。</p></div>
+  <div class="prompt"><div class="prompt-head"><span>提示詞</span><button class="copy-btn" type="button" data-copy="refinement-prompt">複製提示詞</button></div><pre id="refinement-prompt"><span class="prefix" data-skill="rpo-requirement-refinement">$rpo-requirement-refinement</span> 幫我們梳理產品需求
+
+我們初步列出的產品功能有：{產品功能清單}
+
+請根據已同步的產品目標，幫我們看看哪些功能需要調整、還需要新增哪些功能，並說明原因。</pre></div>
+  <div class="prompt"><div class="prompt-head"><span>授信範例</span><button class="copy-btn" type="button" data-copy="refinement-example">複製範例</button></div><pre id="refinement-example"><span class="prefix" data-skill="rpo-requirement-refinement">$rpo-requirement-refinement</span> 幫我們梳理產品需求
+
+我們初步列出的產品功能有：
+1. 依案件編號查詢目前進度與處理部門。
+2. 查看待補文件清單及各文件的補件狀態。
+3. 由承辦人在案件交接時更新進度。
+
+我們希望業務接到客戶來電時，就能說清楚案件進度和還缺哪些文件。請幫我們看看，為了做到這件事，上面哪些功能需要調整？還缺哪些功能？請說明原因。</pre></div>
   <div class="output"><h3>完成檢查</h3><ul class="checks"><li><label><input type="checkbox">已整理產品目標與一項需求初稿。</label></li><li><label><input type="checkbox">已核對需求範圍與待釐清事項。</label></li><li><label><input type="checkbox">已記錄 PO 的判斷與待確認事項。</label></li></ul></div>
 </section>
 
@@ -288,9 +299,10 @@ https://github.com/WeAgileio/rpo-skills/
     <li><h4>帶著初稿與 AI 討論</h4><p>在同一個對話傳送下方提示詞，根據案例回答 AI 的問題。</p></li>
     <li><h4>由 PO 確認結果</h4><p>選一項可以先交付的工作，用一句話說明使用者完成後能做什麼。</p></li>
   </ol>
-  <div class="prompt"><div class="prompt-head"><span>在 AI 對話框傳送</span><button class="copy-btn" type="button" data-copy="split-prompt">複製提示詞</button></div><pre id="split-prompt"><span class="prefix" data-skill="rpo-split">$rpo-split</span>
-請將已確認的需求拆成能各自展示與驗收的工作項目。每一項都請寫清楚：誰會在什麼情況下使用、用完能完成什麼、這項工作做到哪裡。如果有些項目得先做，也請指出來。</pre></div>
-  <div class="example"><span class="label">授信案例 · 教學範例</span><p>可先讓業務查到一件申請的目前狀態，再增加待補文件明細；兩項都能以使用者操作展示。</p></div>
+  <div class="prompt"><div class="prompt-head"><span>提示詞</span><button class="copy-btn" type="button" data-copy="split-prompt">複製提示詞</button></div><pre id="split-prompt"><span class="prefix" data-skill="rpo-split">$rpo-split</span>
+針對剛確認的需求，我們想優先支援【使用情境】，讓使用者先能【完成的事】。請幫我們拆成可以各自展示與驗收的工作項目，並說明第一項做到哪裡就能交付。</pre></div>
+  <div class="prompt"><div class="prompt-head"><span>授信範例</span><button class="copy-btn" type="button" data-copy="split-example">複製範例</button></div><pre id="split-example"><span class="prefix" data-skill="rpo-split">$rpo-split</span>
+客戶來電時，業務手上已有案件編號。我們想先讓他能回答「案件進度如何、現在由哪個部門處理」，最後更新時間可以稍後再加。請幫我們檢查這樣拆是否合理，以及第一項要怎麼單獨展示與驗收。</pre></div>
   <div class="output"><h3>完成檢查</h3><ul class="checks"><li><label><input type="checkbox">我能說清楚這次要拆解哪一項需求，以及它的範圍。</label></li><li><label><input type="checkbox">已核對可獨立驗收的工作項目。</label></li><li><label><input type="checkbox">已記錄 PO 的判斷與待確認事項。</label></li></ul></div>
 </section>
 
@@ -302,9 +314,10 @@ https://github.com/WeAgileio/rpo-skills/
     <li><h4>帶著初稿與 AI 討論</h4><p>在同一個對話傳送下方提示詞，根據案例回答 AI 的問題。</p></li>
     <li><h4>由 PO 確認結果</h4><p>請成員用自己的話重述需求，確認故事與驗收草稿都落在同一範圍。</p></li>
   </ol>
-  <div class="prompt"><div class="prompt-head"><span>在 AI 對話框傳送</span><button class="copy-btn" type="button" data-copy="pbi-prompt">複製提示詞</button></div><pre id="pbi-prompt"><span class="prefix" data-skill="rpo-pbi-template">$rpo-pbi-template</span>
-請依這項工作選擇合適的故事格式，撰寫一則 Product Backlog Item（PBI），附上初版驗收標準，未決問題另外列出。</pre></div>
-  <div class="example"><span class="label">授信案例 · 教學範例</span><p>身為分行業務人員，我想查到自己負責案件的目前狀態，以便回覆客戶的進度詢問。</p></div>
+  <div class="prompt"><div class="prompt-head"><span>提示詞</span><button class="copy-btn" type="button" data-copy="pbi-prompt">複製提示詞</button></div><pre id="pbi-prompt"><span class="prefix" data-skill="rpo-pbi-template">$rpo-pbi-template</span>
+請把剛拆出的【工作項目】寫成一則 PBI。這次的範圍是【適用對象或限制】。請幫我們寫清楚使用者想完成的事，附上初版驗收標準，並列出還需要團隊決定的事項。</pre></div>
+  <div class="prompt"><div class="prompt-head"><span>授信範例</span><button class="copy-btn" type="button" data-copy="pbi-example">複製範例</button></div><pre id="pbi-example"><span class="prefix" data-skill="rpo-pbi-template">$rpo-pbi-template</span>
+請把剛拆出的「依案件編號查詢狀態與處理部門」寫成一則 PBI。這次先處理業務查詢自己負責的案件。請把客戶來電時業務想完成的事寫進故事，並幫我們列出可以實際操作檢查的驗收標準。</pre></div>
   <div class="output"><h3>完成檢查</h3><ul class="checks"><li><label><input type="checkbox">已整理一項拆好的工作項目。</label></li><li><label><input type="checkbox">已核對含需求故事與初版驗收標準的 PBI。</label></li><li><label><input type="checkbox">已記錄 PO 的判斷與待確認事項。</label></li></ul></div>
 </section>
 
@@ -316,9 +329,10 @@ https://github.com/WeAgileio/rpo-skills/
     <li><h4>帶著初稿與 AI 討論</h4><p>在同一個對話傳送下方提示詞，根據案例回答 AI 的問題。</p></li>
     <li><h4>由 PO 確認結果</h4><p>和團隊逐一看過每個情境，問一句：「實際操作時，看到什麼結果才算通過？」</p></li>
   </ol>
-  <div class="prompt"><div class="prompt-head"><span>在 AI 對話框傳送</span><button class="copy-btn" type="button" data-copy="acceptance-prompt">複製提示詞</button></div><pre id="acceptance-prompt"><span class="prefix" data-skill="rpo-acceptance-criteria">$rpo-acceptance-criteria</span>
-請檢視這則 PBI 的驗收草稿，使用 Given–When–Then 改寫。涵蓋主要流程及範圍內的例外情境；未確認的規則先列為問題。</pre></div>
-  <div class="example"><span class="label">授信案例 · 教學範例</span><p>Given 業務負責一筆狀態為「待補件」的申請，When 開啟該案進度，Then 頁面顯示「待補件」。</p></div>
+  <div class="prompt"><div class="prompt-head"><span>提示詞</span><button class="copy-btn" type="button" data-copy="acceptance-prompt">複製提示詞</button></div><pre id="acceptance-prompt"><span class="prefix" data-skill="rpo-acceptance-criteria">$rpo-acceptance-criteria</span>
+針對剛寫好的 PBI，我們打算用【測試資料或操作情境】驗收，還沒決定【例外情境或規則】。請幫我們把驗收草稿改成 Given–When–Then，讓測試的人知道看到什麼結果才算通過。</pre></div>
+  <div class="prompt"><div class="prompt-head"><span>授信範例</span><button class="copy-btn" type="button" data-copy="acceptance-example">複製範例</button></div><pre id="acceptance-example"><span class="prefix" data-skill="rpo-acceptance-criteria">$rpo-acceptance-criteria</span>
+我們準備用測試案件 A001 驗收。這筆案件由測試帳號負責，狀態是「待補件」，處理部門是「審查部」。請把查詢 A001 的過程寫成 Given–When–Then，明確列出畫面應顯示的內容。至於查無案件時要顯示什麼訊息，團隊還沒決定，請列為待確認。</pre></div>
   <div class="output"><h3>完成檢查</h3><ul class="checks"><li><label><input type="checkbox">已整理 PBI 與初版驗收標準。</label></li><li><label><input type="checkbox">已核對可驗證的驗收情境。</label></li><li><label><input type="checkbox">已記錄 PO 的判斷與待確認事項。</label></li></ul></div>
 </section>
 
